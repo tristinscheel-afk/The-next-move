@@ -1,0 +1,4247 @@
+
+��
+��
+index.html��\<\!DOCTYPE html\>  
+\<html lang="en"\>  
+\<head\>  
+ \<meta charset="UTF-8" /\>  
+ \<meta name="viewport" content="width=device-width, initial-scale=1.0" /\>  
+ \<title\>THE NEXT MOVE — Scenario 01: The Underground Vault\</title\>  
+ \<style\>  
+ :root {  
+ --bg-primary: \#0b0f17;  
+ --bg-panel: \#131a26;  
+ --bg-card: \#1a2333;  
+ --bg-card-hover: \#222e42;  
+ --border: \#2b384f;  
+ --text-main: \#f1f5f9;  
+ --text-muted: \#94a3b8;  
+ --accent-yellow: \#facc15;  
+ --accent-yellow-dim: rgba(250, 204, 21, 0.14);  
+ --accent-blue: \#38bdf8;  
+ --status-green: \#22c55e;  
+ --status-green-dim: rgba(34, 197, 94, 0.15);  
+ --status-amber: \#f59e0b;  
+ --status-amber-dim: rgba(245, 158, 11, 0.15);  
+ --status-red: \#ef4444;  
+ --status-red-dim: rgba(239, 68, 68, 0.15);  
+ --radius: 10px;  
+ --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;  
+ --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;  
+ }  
+  
+ \* { box-sizing: border-box; margin: 0; padding: 0; }  
+  
+ body {  
+ background: var(--bg-primary);  
+ color: var(--text-main);  
+ font-family: var(--font-sans);  
+ min-height: 100vh;  
+ display: flex;  
+ flex-direction: column;  
+ line-height: 1.5;  
+ overflow-x: hidden;  
+ }  
+  
+ /\* Top Facilitator Bar \*/  
+ header {  
+ background: var(--bg-panel);  
+ border-bottom: 1px solid var(--border);  
+ padding: 12px 20px;  
+ display: flex;  
+ flex-wrap: wrap;  
+ align-items: center;  
+ justify-content: space-between;  
+ gap: 12px;  
+ z-index: 20;  
+ }  
+  
+ .brand {  
+ display: flex;  
+ align-items: center;  
+ gap: 12px;  
+ }  
+  
+ .badge-hazard {  
+ background: var(--accent-yellow);  
+ color: \#090d16;  
+ font-weight: 800;  
+ font-size: 0.78rem;  
+ letter-spacing: 0.08em;  
+ padding: 4px 10px;  
+ border-radius: 4px;  
+ text-transform: uppercase;  
+ }  
+  
+ .brand-title h1 {  
+ font-size: 1.15rem;  
+ font-weight: 700;  
+ letter-spacing: 0.02em;  
+ }  
+  
+ .brand-title span {  
+ font-size: 0.82rem;  
+ color: var(--text-muted);  
+ }  
+  
+ .toolbar {  
+ display: flex;  
+ flex-wrap: wrap;  
+ align-items: center;  
+ gap: 10px;  
+ }  
+  
+ .control-group {  
+ display: flex;  
+ align-items: center;  
+ background: var(--bg-primary);  
+ border: 1px solid var(--border);  
+ border-radius: 8px;  
+ padding: 3px;  
+ gap: 2px;  
+ }  
+  
+ .control-group label {  
+ font-size: 0.75rem;  
+ color: var(--text-muted);  
+ padding: 0 8px;  
+ font-weight: 600;  
+ text-transform: uppercase;  
+ letter-spacing: 0.04em;  
+ }  
+  
+ button {  
+ font-family: inherit;  
+ cursor: pointer;  
+ border: 1px solid transparent;  
+ border-radius: 6px;  
+ font-weight: 600;  
+ transition: all 0.15s ease;  
+ }  
+  
+ .seg-btn {  
+ background: transparent;  
+ color: var(--text-muted);  
+ padding: 6px 10px;  
+ font-size: 0.8rem;  
+ }  
+  
+ .seg-btn.active {  
+ background: var(--bg-card-hover);  
+ color: var(--accent-yellow);  
+ border-color: var(--border);  
+ }  
+  
+ .btn-tool {  
+ background: var(--bg-card);  
+ color: var(--text-main);  
+ border-color: var(--border);  
+ padding: 7px 12px;  
+ font-size: 0.82rem;  
+ display: inline-flex;  
+ align-items: center;  
+ gap: 6px;  
+ }  
+  
+ .btn-tool:hover:not(:disabled) {  
+ background: var(--bg-card-hover);  
+ border-color: \#475569;  
+ }  
+  
+ .btn-tool:disabled {  
+ opacity: 0.45;  
+ cursor: not-allowed;  
+ }  
+  
+ .btn-primary {  
+ background: var(--accent-yellow);  
+ color: \#0b0f17;  
+ padding: 10px 18px;  
+ font-size: 0.95rem;  
+ font-weight: 700;  
+ }  
+  
+ .btn-primary:hover:not(:disabled) {  
+ background: \#fde047;  
+ }  
+  
+ .btn-danger {  
+ background: var(--status-red-dim);  
+ color: \#fca5a5;  
+ border-color: rgba(239, 68, 68, 0.4);  
+ }  
+  
+ .btn-danger:hover {  
+ background: rgba(239, 68, 68, 0.25);  
+ }  
+  
+ /\* Main Workspace Layout \*/  
+ .workspace {  
+ flex: 1;  
+ display: grid;  
+ grid-template-columns: 1fr 340px;  
+ gap: 16px;  
+ padding: 16px 20px;  
+ max-width: 1680px;  
+ width: 100%;  
+ margin: 0 auto;  
+ }  
+  
+ @media (max-width: 1080px) {  
+ .workspace {  
+ grid-template-columns: 1fr;  
+ }  
+ }  
+  
+ /\* Stage Area \*/  
+ .stage-column {  
+ display: flex;  
+ flex-direction: column;  
+ gap: 14px;  
+ }  
+  
+ .viewport-card {  
+ background: var(--bg-panel);  
+ border: 1px solid var(--border);  
+ border-radius: var(--radius);  
+ overflow: hidden;  
+ display: flex;  
+ flex-direction: column;  
+ }  
+  
+ .scene-banner {  
+ padding: 10px 16px;  
+ background: \#0f1520;  
+ border-bottom: 1px solid var(--border);  
+ display: flex;  
+ align-items: center;  
+ justify-content: space-between;  
+ gap: 12px;  
+ }  
+  
+ .scene-id-tag {  
+ font-family: var(--font-mono);  
+ font-size: 0.82rem;  
+ color: var(--accent-blue);  
+ background: rgba(56, 189, 248, 0.12);  
+ padding: 3px 8px;  
+ border-radius: 4px;  
+ font-weight: 700;  
+ }  
+  
+ .alarm-banner {  
+ display: none;  
+ background: var(--status-red);  
+ color: \#fff;  
+ font-weight: 800;  
+ font-size: 0.85rem;  
+ letter-spacing: 0.06em;  
+ padding: 4px 12px;  
+ border-radius: 4px;  
+ animation: pulseAlarm 1.2s infinite;  
+ }  
+  
+ .alarm-banner.visible {  
+ display: inline-flex;  
+ align-items: center;  
+ gap: 6px;  
+ }  
+  
+ @keyframes pulseAlarm {  
+ 0%, 100% { opacity: 1; }  
+ 50% { opacity: 0.55; }  
+ }  
+  
+ .media-stage {  
+ position: relative;  
+ width: 100%;  
+ aspect-ratio: 16 / 9;  
+ background: \#05080d;  
+ display: flex;  
+ align-items: center;  
+ justify-content: center;  
+ }  
+  
+ video {  
+ width: 100%;  
+ height: 100%;  
+ object-fit: cover;  
+ display: block;  
+ }  
+  
+ /\* Honest Fallback Card when local MP4 is missing \*/  
+ .fallback-stage {  
+ display: none;  
+ flex-direction: column;  
+ justify-content: center;  
+ align-items: flex-start;  
+ padding: 32px 40px;  
+ width: 100%;  
+ height: 100%;  
+ background: radial-gradient(circle at top right, \#1e293b 0%, \#090d16 75%);  
+ border-bottom: 1px solid var(--border);  
+ }  
+  
+ .fallback-stage.active {  
+ display: flex;  
+ }  
+  
+ .fallback-pill {  
+ font-family: var(--font-mono);  
+ font-size: 0.78rem;  
+ color: var(--accent-yellow);  
+ background: var(--accent-yellow-dim);  
+ border: 1px solid rgba(250, 204, 21, 0.35);  
+ padding: 4px 10px;  
+ border-radius: 4px;  
+ margin-bottom: 14px;  
+ }  
+  
+ .fallback-stage h2 {  
+ font-size: 1.55rem;  
+ margin-bottom: 10px;  
+ }  
+  
+ .fallback-stage p {  
+ color: \#cbd5e1;  
+ font-size: 1.05rem;  
+ max-width: 760px;  
+ margin-bottom: 16px;  
+ }  
+  
+ .fallback-cue {  
+ background: rgba(15, 23, 42, 0.85);  
+ border-left: 4px solid var(--accent-blue);  
+ padding: 12px 16px;  
+ border-radius: 0 8px 8px 0;  
+ font-size: 0.92rem;  
+ color: var(--text-muted);  
+ max-width: 760px;  
+ }  
+  
+ /\* Subtitle / Field Observation Bar \*/  
+ .caption-bar {  
+ padding: 14px 18px;  
+ background: var(--bg-panel);  
+ border-top: 1px solid var(--border);  
+ display: flex;  
+ flex-direction: column;  
+ gap: 6px;  
+ }  
+  
+ .caption-label {  
+ font-size: 0.75rem;  
+ text-transform: uppercase;  
+ letter-spacing: 0.06em;  
+ color: var(--accent-yellow);  
+ font-weight: 700;  
+ }  
+  
+ .caption-text {  
+ font-size: 1.08rem;  
+ color: var(--text-main);  
+ }  
+  
+ /\* Playback Transport Controls \*/  
+ .transport-bar {  
+ padding: 12px 18px;  
+ background: \#0f1520;  
+ border-top: 1px solid var(--border);  
+ display: flex;  
+ flex-wrap: wrap;  
+ align-items: center;  
+ justify-content: space-between;  
+ gap: 10px;  
+ }  
+  
+ .transport-left, .transport-right {  
+ display: flex;  
+ flex-wrap: wrap;  
+ align-items: center;  
+ gap: 8px;  
+ }  
+  
+ /\* Decision Gate Panel \*/  
+ .decision-panel {  
+ background: var(--bg-panel);  
+ border: 2px solid var(--accent-yellow);  
+ border-radius: var(--radius);  
+ padding: 20px;  
+ display: none;  
+ flex-direction: column;  
+ gap: 16px;  
+ }  
+  
+ .decision-panel.active {  
+ display: flex;  
+ }  
+  
+ .decision-header {  
+ display: flex;  
+ justify-content: space-between;  
+ align-items: flex-start;  
+ gap: 12px;  
+ }  
+  
+ .decision-kicker {  
+ font-size: 0.8rem;  
+ font-weight: 800;  
+ text-transform: uppercase;  
+ letter-spacing: 0.08em;  
+ color: var(--accent-yellow);  
+ }  
+  
+ .decision-prompt {  
+ font-size: 1.25rem;  
+ font-weight: 700;  
+ margin-top: 4px;  
+ }  
+  
+ .facilitator-note {  
+ font-size: 0.88rem;  
+ color: var(--text-muted);  
+ background: var(--bg-primary);  
+ padding: 8px 12px;  
+ border-radius: 6px;  
+ border: 1px solid var(--border);  
+ }  
+  
+ .options-grid {  
+ display: grid;  
+ grid-template-columns: 1fr;  
+ gap: 10px;  
+ }  
+  
+ .option-btn {  
+ display: flex;  
+ align-items: flex-start;  
+ gap: 14px;  
+ text-align: left;  
+ background: var(--bg-card);  
+ color: var(--text-main);  
+ border: 1px solid var(--border);  
+ padding: 14px 16px;  
+ border-radius: 8px;  
+ font-size: 1.02rem;  
+ line-height: 1.45;  
+ }  
+  
+ .option-btn:hover {  
+ background: var(--bg-card-hover);  
+ border-color: var(--accent-yellow);  
+ transform: translateY(-1px);  
+ }  
+  
+ .option-key {  
+ background: var(--bg-primary);  
+ color: var(--accent-yellow);  
+ border: 1px solid var(--border);  
+ font-family: var(--font-mono);  
+ font-weight: 800;  
+ font-size: 0.95rem;  
+ min-width: 32px;  
+ height: 32px;  
+ display: inline-flex;  
+ align-items: center;  
+ justify-content: center;  
+ border-radius: 6px;  
+ flex-shrink: 0;  
+ }  
+  
+ /\* Debrief Screen \*/  
+ .debrief-panel {  
+ display: none;  
+ flex-direction: column;  
+ gap: 18px;  
+ background: var(--bg-panel);  
+ border: 1px solid var(--border);  
+ border-radius: var(--radius);  
+ padding: 24px;  
+ }  
+  
+ .debrief-panel.active {  
+ display: flex;  
+ }  
+  
+ .debrief-top {  
+ display: flex;  
+ flex-wrap: wrap;  
+ justify-content: space-between;  
+ align-items: center;  
+ gap: 12px;  
+ border-bottom: 1px solid var(--border);  
+ padding-bottom: 14px;  
+ }  
+  
+ .outcome-banner {  
+ padding: 16px 18px;  
+ border-radius: 8px;  
+ border-left: 5px solid var(--status-green);  
+ background: var(--status-green-dim);  
+ }  
+  
+ .outcome-banner.warn {  
+ border-left-color: var(--status-amber);  
+ background: var(--status-amber-dim);  
+ }  
+  
+ .outcome-banner.danger {  
+ border-left-color: var(--status-red);  
+ background: var(--status-red-dim);  
+ }  
+  
+ .outcome-banner h3 {  
+ font-size: 1.15rem;  
+ margin-bottom: 4px;  
+ }  
+  
+ .debrief-section h4 {  
+ font-size: 0.92rem;  
+ text-transform: uppercase;  
+ letter-spacing: 0.06em;  
+ color: var(--text-muted);  
+ margin-bottom: 10px;  
+ }  
+  
+ .review-list {  
+ display: flex;  
+ flex-direction: column;  
+ gap: 10px;  
+ }  
+  
+ .review-item {  
+ background: var(--bg-card);  
+ border: 1px solid var(--border);  
+ border-radius: 8px;  
+ padding: 14px 16px;  
+ }  
+  
+ .review-item-header {  
+ display: flex;  
+ justify-content: space-between;  
+ align-items: center;  
+ gap: 8px;  
+ margin-bottom: 6px;  
+ }  
+  
+ .tag-pill {  
+ font-size: 0.75rem;  
+ font-weight: 700;  
+ padding: 2px 8px;  
+ border-radius: 4px;  
+ text-transform: uppercase;  
+ }  
+  
+ .tag-compliant { background: var(--status-green-dim); color: \#86efac; }  
+ .tag-exposure { background: var(--status-amber-dim); color: \#fcd34d; }  
+ .tag-critical { background: var(--status-red-dim); color: \#fca5a5; }  
+  
+ .standard-cite {  
+ font-family: var(--font-mono);  
+ font-size: 0.8rem;  
+ color: var(--accent-blue);  
+ margin-top: 6px;  
+ }  
+  
+ /\* Instructor Console Sidebar \*/  
+ aside.console-sidebar {  
+ background: var(--bg-panel);  
+ border: 1px solid var(--border);  
+ border-radius: var(--radius);  
+ padding: 16px;  
+ display: flex;  
+ flex-direction: column;  
+ gap: 16px;  
+ height: fit-content;  
+ }  
+  
+ .sidebar-block h3 {  
+ font-size: 0.82rem;  
+ text-transform: uppercase;  
+ letter-spacing: 0.06em;  
+ color: var(--text-muted);  
+ margin-bottom: 8px;  
+ border-bottom: 1px solid var(--border);  
+ padding-bottom: 6px;  
+ }  
+  
+ .flag-grid {  
+ display: flex;  
+ flex-direction: column;  
+ gap: 6px;  
+ }  
+  
+ .flag-row {  
+ display: flex;  
+ justify-content: space-between;  
+ align-items: center;  
+ font-size: 0.82rem;  
+ background: var(--bg-primary);  
+ padding: 6px 10px;  
+ border-radius: 6px;  
+ border: 1px solid var(--border);  
+ }  
+  
+ .flag-val {  
+ font-family: var(--font-mono);  
+ font-size: 0.75rem;  
+ font-weight: 700;  
+ padding: 2px 6px;  
+ border-radius: 4px;  
+ }  
+  
+ .flag-true { background: var(--status-green-dim); color: \#86efac; }  
+ .flag-false { background: \#1e293b; color: var(--text-muted); }  
+ .flag-risk { background: var(--status-red-dim); color: \#fca5a5; }  
+  
+ .history-log {  
+ display: flex;  
+ flex-direction: column;  
+ gap: 8px;  
+ max-height: 240px;  
+ overflow-y: auto;  
+ }  
+  
+ .history-entry {  
+ background: var(--bg-primary);  
+ border: 1px solid var(--border);  
+ padding: 8px 10px;  
+ border-radius: 6px;  
+ font-size: 0.82rem;  
+ }  
+  
+ .shortcut-table {  
+ width: 100%;  
+ font-size: 0.78rem;  
+ color: var(--text-muted);  
+ border-collapse: collapse;  
+ }  
+  
+ .shortcut-table td {  
+ padding: 3px 0;  
+ }  
+  
+ .shortcut-table kbd {  
+ background: var(--bg-primary);  
+ border: 1px solid var(--border);  
+ border-radius: 4px;  
+ padding: 1px 6px;  
+ font-family: var(--font-mono);  
+ color: var(--text-main);  
+ font-size: 0.75rem;  
+ }  
+  
+ footer {  
+ padding: 12px 20px;  
+ border-top: 1px solid var(--border);  
+ background: var(--bg-panel);  
+ font-size: 0.78rem;  
+ color: var(--text-muted);  
+ display: flex;  
+ flex-wrap: wrap;  
+ justify-content: space-between;  
+ gap: 8px;  
+ }  
+ \</style\>  
+\</head\>  
+\<body\>  
+  
+ \<header\>  
+ \<div class="brand"\>  
+ \<span class="badge-hazard"\>THE NEXT MOVE\</span\>  
+ \<div class="brand-title"\>  
+ \<h1\>Scenario 01: The Underground Vault\</h1\>  
+ \<span\>Facilitated Crew Safety Exercise · 10–15 Min\</span\>  
+ \</div\>  
+ \</div\>  
+  
+ \<div class="toolbar"\>  
+ \<div class="control-group" role="group" aria-label="Depiction Level"\>  
+ \<label\>Depiction\</label\>  
+ \<button class="seg-btn active" data-depiction="professional" onclick="setDepiction('professional')"\>Professional\</button\>  
+ \<button class="seg-btn" data-depiction="realistic" onclick="setDepiction('realistic')"\>Realistic (Non-Graphic)\</button\>  
+ \<button class="seg-btn" data-depiction="intense" onclick="setDepiction('intense')"\>Intense (Non-Graphic)\</button\>  
+ \</div\>  
+  
+ \<button class="btn-tool" id="btnMute" onclick="toggleMute()"\>ð Sound On\</button\>  
+ \<button class="btn-tool" onclick="toggleFullscreen()"\>⛶ Fullscreen (F)\</button\>  
+ \<button class="btn-tool" onclick="openDebrief()"\>ð Debrief (D)\</button\>  
+ \<button class="btn-tool btn-danger" onclick="restartScenario()"\>↺ Restart\</button\>  
+ \</div\>  
+ \</header\>  
+  
+ \<main class="workspace"\>  
+ \<\!-- Left / Primary Stage --\>  
+ \<div class="stage-column"\>  
+  
+ \<\!-- Video & Story Viewport --\>  
+ \<section class="viewport-card" id="stageViewport"\>  
+ \<div class="scene-banner"\>  
+ \<div style="display:flex; align-items:center; gap:10px;"\>  
+ \<span class="scene-id-tag" id="sceneIdBadge"\>S01\_OPEN\</span\>  
+ \<strong id="sceneTitle"\>Arrival \&amp; Jobsite Assessment\</strong\>  
+ \</div\>  
+ \<span class="alarm-banner" id="alarmBanner"\>⚠ MULTI-GAS MONITOR ALARM\</span\>  
+ \</div\>  
+  
+ \<div class="media-stage"\>  
+ \<video id="sceneVideo" playsinline preload="metadata"\>\</video\>  
+  
+ \<div class="fallback-stage" id="fallbackStage"\>  
+ \<span class="fallback-pill" id="fallbackFilePill"\>MEDIA PENDING: media/S02\_SHORTCUT.mp4\</span\>  
+ \<h2 id="fallbackHeading"\>Storyboard Preview\</h2\>  
+ \<p id="fallbackDesc"\>\</p\>  
+ \<div class="fallback-cue" id="fallbackVisualCue"\>\</div\>  
+ \</div\>  
+ \</div\>  
+  
+ \<div class="caption-bar"\>  
+ \<span class="caption-label" id="captionLabel"\>Field Observation \&amp; Crew Dialogue\</span\>  
+ \<div class="caption-text" id="captionText"\>Loading scenario...\</div\>  
+ \</div\>  
+  
+ \<div class="transport-bar"\>  
+ \<div class="transport-left"\>  
+ \<button class="btn-primary" id="btnPlayPause" onclick="togglePlayPause()"\>▶ Play Scene (Space)\</button\>  
+ \<button class="btn-tool" id="btnReplay" onclick="replayScene()"\>↺ Replay (R)\</button\>  
+ \<button class="btn-tool" id="btnNext" onclick="advanceFromScene()"\>Next / Skip to Decision ▶ (N)\</button\>  
+ \</div\>  
+ \<div class="transport-right"\>  
+ \<button class="btn-tool" id="btnToggleDecision" onclick="toggleDecisionOverlay()"\>Pause \&amp; Show Decisions (P)\</button\>  
+ \<button class="btn-tool" id="btnUndo" onclick="undoLastDecision()" disabled\>↶ Undo (Z)\</button\>  
+ \</div\>  
+ \</div\>  
+ \</section\>  
+  
+ \<\!-- Decision Gate Panel (Hidden during active video playback unless triggered) --\>  
+ \<section class="decision-panel" id="decisionPanel" aria-live="polite"\>  
+ \<div class="decision-header"\>  
+ \<div\>  
+ \<div class="decision-kicker" id="decisionKicker"\>Decision Point 01\</div\>  
+ \<div class="decision-prompt" id="decisionPrompt"\>\</div\>  
+ \</div\>  
+ \</div\>  
+ \<div class="facilitator-note"\>  
+ \<strong\>Facilitator Note:\</strong\> Have the crew debate all options before selecting. Choices are not labeled right or wrong immediately—consequences unfold in subsequent scenes.  
+ \</div\>  
+ \<div class="options-grid" id="optionsGrid"\>\</div\>  
+ \</section\>  
+  
+ \<\!-- End-of-Scenario OSHA & NFPA Debrief View --\>  
+ \<section class="debrief-panel" id="debriefPanel"\>  
+ \<div class="debrief-top"\>  
+ \<div\>  
+ \<span class="badge-hazard"\>After-Action Safety Review\</span\>  
+ \<h2 style="margin-top:6px;"\>Scenario 01 Debrief — Regulatory \&amp; Field Analysis\</h2\>  
+ \</div\>  
+ \<div style="display:flex; gap:8px;"\>  
+ \<button class="btn-tool" onclick="closeDebrief()"\>← Return to Stage\</button\>  
+ \<button class="btn-primary" onclick="restartScenario()"\>Run Scenario Again\</button\>  
+ \</div\>  
+ \</div\>  
+  
+ \<div class="outcome-banner" id="debriefOutcomeBanner"\>  
+ \<h3 id="debriefOutcomeTitle"\>Outcome Summary\</h3\>  
+ \<p id="debriefOutcomeSummary"\>\</p\>  
+ \</div\>  
+  
+ \<div class="debrief-section"\>  
+ \<h4\>Crew Decision Path \&amp; Code Alignment (OSHA / NFPA 70 / 70E / 70B)\</h4\>  
+ \<div class="review-list" id="debriefDecisionList"\>\</div\>  
+ \</div\>  
+  
+ \<div class="debrief-section"\>  
+ \<h4\>Key Takeaways for Tailgate Discussion\</h4\>  
+ \<div class="review-item"\>  
+ \<ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px; color:\#cbd5e1;"\>  
+ \<li\>\<strong\>Absence of immediate injury is not proof of safety:\</strong\> A shortcut may produce zero symptoms on initial entry while leaving the crew exposed to stratified gases, energized adjacent circuits, or degraded splices.\</li\>  
+ \<li\>\<strong\>OSHA 29 CFR 1926 Subpart AA:\</strong\> Never rely on another contractor's previous-day paperwork or a single opening-level air reading. Verify classification with the controlling employer and test top, middle, and bottom in sequence (O2 \&rarr; flammable \&rarr; toxic).\</li\>  
+ \<li\>\<strong\>NFPA 70, 70E \&amp; 70B:\</strong\> Inspect aged vault cables and supports before disturbing them (70B), establish an Electrically Safe Work Condition or proper shock/arc boundaries on adjacent feeders (70E), and respect conduit fill and bending radii (70).\</li\>  
+ \<li\>\<strong\>Emergency Rescue Discipline:\</strong\> Never enter an alarming or unverified confined space to perform an impulsive rescue—activate site emergency response and use non-entry retrieval.\</li\>  
+ \</ul\>  
+ \</div\>  
+ \</div\>  
+ \</section\>  
+  
+ \</div\>  
+  
+ \<\!-- Right / Instructor Console Sidebar --\>  
+ \<aside class="console-sidebar"\>  
+ \<div class="sidebar-block"\>  
+ \<h3\>Live Scenario State Flags\</h3\>  
+ \<div class="flag-grid" id="flagGrid"\>\</div\>  
+ \</div\>  
+  
+ \<div class="sidebar-block"\>  
+ \<h3\>Decision History\</h3\>  
+ \<div class="history-log" id="historyLog"\>  
+ \<div class="history-entry" style="color:var(--text-muted);"\>No decisions recorded yet.\</div\>  
+ \</div\>  
+ \</div\>  
+  
+ \<div class="sidebar-block"\>  
+ \<h3\>Facilitator Keyboard Shortcuts\</h3\>  
+ \<table class="shortcut-table"\>  
+ \<tr\>\<td\>\<kbd\>Space\</kbd\>\</td\>\<td\>Play / Pause video\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>N\</kbd\>\</td\>\<td\>Next / Advance to decision\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>R\</kbd\>\</td\>\<td\>Replay current scene\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>P\</kbd\>\</td\>\<td\>Pause \&amp; reveal choices\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>A\</kbd\>–\<kbd\>D\</kbd\> / \<kbd\>1\</kbd\>–\<kbd\>4\</kbd\>\</td\>\<td\>Select crew decision\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>Z\</kbd\>\</td\>\<td\>Undo last decision\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>D\</kbd\>\</td\>\<td\>Open / Close Debrief\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>F\</kbd\>\</td\>\<td\>Toggle Fullscreen\</td\>\</tr\>  
+ \</table\>  
+ \</div\>  
+ \</aside\>  
+ \</main\>  
+  
+ \<footer\>  
+ \<span\>THE NEXT MOVE · Training Supplement Only — Always verify site-specific permits, LOTO, and rescue plans.\</span\>  
+ \<span\>Standards Reference: OSHA 29 CFR 1926 Subpart AA · NFPA 70 · NFPA 70E · NFPA 70B\</span\>  
+ \</footer\>  
+  
+ \<script\>  
+ const SCENE\_GRAPH = {  
+ S01\_OPEN: {  
+ id: "S01\_OPEN",  
+ type: "video",  
+ title: "Arrival & Jobsite Assessment",  
+ videoFile: "media/S01\_OPEN.mp4",  
+ alarm: false,  
+ caption: {  
+ professional: "Two electricians arrive at the barricaded underground electrical vault during a scheduled plant shutdown. Another contractor pulled cable here yesterday without incident, and the crew is under pressure to finish before 16:00.",  
+ realistic: "Two electricians arrive at the barricaded underground electrical vault during a tight plant shutdown window. Yesterday's contractor reported no issues inside, creating pressure to enter and pull conductors immediately.",  
+ intense: "Shutdown clock is ticking at the barricaded below-grade vault. Yesterday's crew left the cover open and reported no problems—tempting the electricians to skip re-evaluation."  
+ },  
+ fallbackCue: "Visual Reference (S01\_OPEN.mp4): Outdoor industrial processing site in diffuse daylight, steel pipe racks, cable reels, red-and-white temporary barricades around rectangular below-grade vault opening; two workers in yellow hard hats and high-vis vests.",  
+ nextNode: "D01\_ENTRY"  
+ },  
+  
+ D01\_ENTRY: {  
+ id: "D01\_ENTRY",  
+ type: "decision",  
+ kicker: "Decision Gate 01 · Pre-Entry Evaluation",  
+ prompt: "Another contractor worked inside this vault yesterday with no issues, and shutdown ends at 16:00. What is your crew's next move?",  
+ options: \[  
+ {  
+ key: "A",  
+ label: "Verify space classification with the controlling employer, execute a fresh entry permit, run stratified gas tests (O2, LEL, toxics), inspect existing vault cable condition/isolation, and stage retrieval.",  
+ compliant: true,  
+ flags: {  
+ permit\_and\_host\_verified: true,  
+ stratified\_air\_tested: true,  
+ attendant\_and\_rescue\_staged: true  
+ },  
+ standard: "OSHA 29 CFR 1926.1203–1204 & .1211 | NFPA 70E Art. 110",  
+ rationale: "Full regulatory compliance: never inherit another employer's prior-day permit without host coordination, stratified testing from top to bottom, and staged non-entry rescue.",  
+ nextNode: "S02\_CORRECT\_PREP"  
+ },  
+ {  
+ key: "B",  
+ label: "Review yesterday's entry log to confirm conditions haven't changed, do a visual check from topside, and begin staging pull rope at the ladder.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: OSHA 29 CFR 1926.1203(e) & .1204(e) (Independent Re-Evaluation & Testing)",  
+ rationale: "Relying on another contractor's prior-day paperwork ignores overnight gas migration, water intrusion, or energized system changes.",  
+ nextNode: "S02\_SHORTCUT"  
+ },  
+ {  
+ key: "C",  
+ label: "Drop a ventilation blower duct into the opening, take a multi-gas reading right at the top rim, and enter once the meter reads 20.9% O2.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: OSHA 29 CFR 1926.1204(e)(2) (Stratified Testing & Forced-Air Limits)",  
+ rationale: "Testing only at the opening misses heavier-than-air gases settled at the vault floor, and ventilation alone does not reclassify a permit space without documented demonstration.",  
+ nextNode: "S02\_SHORTCUT"  
+ },  
+ {  
+ key: "D",  
+ label: "Have one electrician climb down the ladder for a 60-second look at the conduit path before bringing over the meter and permit binder.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: OSHA 29 CFR 1926.1202 & .1204 (Breaking Plane = Entry)",  
+ rationale: "Breaking the plane of the vault opening with any part of the body constitutes entry and requires full atmospheric testing and authorization beforehand.",  
+ nextNode: "S02\_SHORTCUT"  
+ }  
+ \]  
+ },  
+  
+ S02\_CORRECT\_PREP: {  
+ id: "S02\_CORRECT\_PREP",  
+ type: "video",  
+ title: "Compliant Pre-Entry Setup & Stratified Testing",  
+ videoFile: "media/S02\_CORRECT\_PREP.mp4",  
+ alarm: false,  
+ caption: {  
+ professional: "Staying outside the barricade, the electricians review the vault single-line drawing, lower a tethered sample pump hose to bottom, middle, and top elevations, and stage the retrieval tripod.",  
+ realistic: "Staying outside the barricade, the crew logs stratified gas readings across all vault elevations, confirms host-employer isolation records, and stages non-entry rescue gear.",  
+ intense: "Disciplined stop-work execution: the crew holds the perimeter, tests the vault floor with a sample pump, and verifies rescue readiness before crossing the barrier."  
+ },  
+ fallbackCue: "Visual Reference (S02\_CORRECT\_PREP.mp4): Two workers remain outside red-and-white barricades, unfold drawings, lower tethered gas-meter sample line into pit, and stage retrieval tripod.",  
+ nextNode: "D02\_WORK\_PREP"  
+ },  
+  
+ S02\_SHORTCUT: {  
+ id: "S02\_SHORTCUT",  
+ type: "video",  
+ title: "Unverified Entry Under Shutdown Pressure",  
+ videoFile: "media/S02\_SHORTCUT.mp4",  
+ alarm: false,  
+ caption: {  
+ professional: "Bypassing full stratified testing and electrical verification, an electrician climbs down the vault ladder with pulling gear. Initially, the air seems clear and work begins without incident.",  
+ realistic: "Without full bottom-level gas profiling or feeder verification, the entrant descends the vault ladder to rig the pull. No immediate symptoms occur—creating a false sense of security.",  
+ intense: "Under schedule pressure, the entrant climbs into the unverified vault. Everything appears normal at first as pulling rope is fed toward the lower duct bank."  
+ },  
+ fallbackCue: "Visual Reference (S02\_SHORTCUT.mp4): One worker crosses barricade and descends vault ladder with cable-pulling rope while partner watches from topside without retrieval tripod.",  
+ nextNode: "S04\_ALARM"  
+ },  
+  
+ D02\_WORK\_PREP: {  
+ id: "D02\_WORK\_PREP",  
+ type: "decision",  
+ kicker: "Decision Gate 02 · Vault Electrical & Cable Integrity",  
+ prompt: "Air readings are clear at all levels and the entry permit is signed. Inside the damp vault, aged existing feeder splices sit right next to your pull conduit. How do you proceed?",  
+ options: \[  
+ {  
+ key: "A",  
+ label: "Inspect the aged cables and supports for brittle insulation or moisture (NFPA 70B), verify LOTO and absence-of-voltage on adjacent feeders (NFPA 70E), and confirm bend-radius/pulling limits (NFPA 70).",  
+ compliant: true,  
+ flags: {  
+ electrical\_condition\_verified: true  
+ },  
+ standard: "NFPA 70B Ch. 11/15 | NFPA 70E Art. 120 & 130 | NFPA 70 Art. 300/314",  
+ rationale: "Full electrical compliance: pre-work condition inspection prevents disturbing degraded insulation, while verified LOTO/absence-of-voltage eliminates shock and arc-flash exposure.",  
+ nextNode: "S03\_SAFE\_WORK"  
+ },  
+ {  
+ key: "B",  
+ label: "Feed the pull rope carefully past the existing splices without touching them so you don't lose shutdown time requesting feeder verification.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: NFPA 70E Art. 120.5 (Verification of Electrically Safe Work Condition) & NFPA 70B",  
+ rationale: "Assuming adjacent vault conductors are de-energized or mechanically sound without testing exposes the entrant to an arc fault when pulling tension shifts the bundle.",  
+ nextNode: "S04\_ALARM"  
+ },  
+ {  
+ key: "C",  
+ label: "Drape a standard rubber mat over the nearest splice and start pulling the new conductors with the tugger.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: NFPA 70E Art. 130.7 (Rated Insulating Protective Equipment) & NFPA 70B",  
+ rationale: "Unverified voltage ratings and uninspected, moisture-compromised splices can fail catastrophically under mechanical pulling loads.",  
+ nextNode: "S04\_ALARM"  
+ }  
+ \]  
+ },  
+  
+ S03\_SAFE\_WORK: {  
+ id: "S03\_SAFE\_WORK",  
+ type: "video",  
+ title: "Controlled Conductor Pull & Continuous Monitoring",  
+ videoFile: "media/S03\_SAFE\_WORK.mp4",  
+ alarm: false,  
+ caption: {  
+ professional: "With adjacent circuits verified de-energized and locked out, aged cables inspected, and continuous gas monitoring active at the topside attendant station, the crew completes the pull safely.",  
+ realistic: "Continuous atmospheric telemetry remains green, LOTO locks are verified, and the entrant completes the conductor pull cleanly inside the dry, well-lit vault.",  
+ intense: "Every safeguard holds: verified zero-energy state, continuous four-gas monitoring, and clear attendant communication bring the crew out safely on schedule."  
+ },  
+ fallbackCue: "Visual Reference (S03\_SAFE\_WORK.mp4): Entrant completes conductor pull cleanly in vault while topside attendant monitors calibrated gas detector and maintains visual contact.",  
+ nextNode: "S06\_DEBRIEF"  
+ },  
+  
+ S04\_ALARM: {  
+ id: "S04\_ALARM",  
+ type: "video",  
+ title: "Delayed Hazard Exposure & Multi-Gas Alarm",  
+ videoFile: "media/S04\_ALARM.mp4",  
+ alarm: true,  
+ caption: {  
+ professional: "Midway through the pull, disturbing silt and cable ducts releases a trapped pocket of heavier-than-air gas (or triggers an insulation fault). The entrant slumps against the vault wall as the topside monitor alarms.",  
+ realistic: "As pulling tension shifts the lower cable tray, trapped toxic/oxygen-deficient gas displaces breathing air at the vault floor. The entrant collapses against the wall while the four-gas alarm sounds.",  
+ intense: "ALARM TRIGGERED: Disturbed vault residue and unverified conditions cause a sudden atmospheric/electrical emergency. The entrant becomes unresponsive at the bottom of the ladder."  
+ },  
+ fallbackCue: "Visual Reference (S04\_ALARM.mp4): Multi-gas detector flashes red alarm at vault rim; entrant slumps unresponsive against concrete vault wall (non-graphic depiction).",  
+ nextNode: "D03\_RESPONSE"  
+ },  
+  
+ D03\_RESPONSE: {  
+ id: "D03\_RESPONSE",  
+ type: "decision",  
+ kicker: "Decision Gate 03 · Emergency Response",  
+ prompt: "Your partner is unresponsive at the bottom of the vault and the four-gas monitor is alarming. What do you do?",  
+ options: \[  
+ {  
+ key: "A",  
+ label: "Stay outside the barricade, immediately activate the plant emergency alarm/radio rescue services, and operate non-entry retrieval (or external isolation) without entering.",  
+ compliant: true,  
+ flags: {  
+ unsafe\_rescue\_attempted: false  
+ },  
+ standard: "OSHA 29 CFR 1926.1204(i) & .1211 (Non-Entry Rescue & Attendant Duties)",  
+ rationale: "Correct emergency action: the attendant never enters an unverified or hazardous atmosphere. Immediate rescue activation and non-entry retrieval prevent a double fatality.",  
+ nextNode: "S05\_OUTCOME\_SAFE"  
+ },  
+ {  
+ key: "B",  
+ label: "Climb down the ladder immediately to hook onto his harness and drag him out before he loses more oxygen.",  
+ compliant: false,  
+ flags: {  
+ unsafe\_rescue\_attempted: true  
+ },  
+ standard: "Violation: OSHA 29 CFR 1926.1209(d) & .1211 (Unauthorized Entry Rescue)",  
+ rationale: "Over 60% of confined-space fatalities are would-be rescuers who enter without SCBA or atmospheric clearance.",  
+ nextNode: "S05\_OUTCOME\_UNSAFE"  
+ },  
+ {  
+ key: "C",  
+ label: "Hold your breath, push the blower hose down toward him, and climb halfway down the ladder to reach his shoulder.",  
+ compliant: false,  
+ flags: {  
+ unsafe\_rescue\_attempted: true  
+ },  
+ standard: "Violation: OSHA 29 CFR 1926.1209 & .1211 (Breaking Plane Without Rescue PPE)",  
+ rationale: "Holding your breath in an oxygen-deficient or toxic atmosphere causes rapid incapacitation within seconds.",  
+ nextNode: "S05\_OUTCOME\_UNSAFE"  
+ }  
+ \]  
+ },  
+  
+ S05\_OUTCOME\_SAFE: {  
+ id: "S05\_OUTCOME\_SAFE",  
+ type: "video",  
+ title: "Controlled Topside Emergency Activation",  
+ videoFile: "media/S05\_OUTCOME\_SAFE.mp4",  
+ alarm: true,  
+ caption: {  
+ professional: "The topside electrician holds position outside the barricade, broadcasts the exact vault location and gas alarm readings on the plant emergency channel, and guides trained SCBA rescue personnel in.",  
+ realistic: "Resisting the urge to climb in, the attendant activates site emergency response, maintains perimeter control, and directs equipped rescue technicians to extract the entrant.",  
+ intense: "Disciplined emergency response prevents a second casualty: site rescue arrives with SCBA and tripod retrieval while the attendant keeps unauthorized personnel clear."  
+ },  
+ fallbackCue: "Visual Reference (S05\_OUTCOME\_SAFE.mp4): Topside worker remains outside barricade speaking into two-way radio as trained emergency rescue team arrives with SCBA gear.",  
+ nextNode: "S06\_DEBRIEF"  
+ },  
+  
+ S05\_OUTCOME\_UNSAFE: {  
+ id: "S05\_OUTCOME\_UNSAFE",  
+ type: "video",  
+ title: "Compounded Casualty — Impulsive Entry Rescue",  
+ videoFile: "media/S05\_OUTCOME\_UNSAFE.mp4",  
+ alarm: true,  
+ caption: {  
+ professional: "Crossing the barricade without respiratory protection, the second electrician descends the ladder and is rapidly overcome by the same hazardous atmosphere—leaving two workers down inside the vault.",  
+ realistic: "Within seconds of descending below the vault rim without SCBA, the would-be rescuer loses coordination on the ladder and collapses beside the first entrant.",  
+ intense: "CRITICAL CONSEQUENCE: Entering without SCBA turns a single-worker emergency into a two-worker entrapment before site rescue has even been notified."  
+ },  
+ fallbackCue: "Visual Reference (S05\_OUTCOME\_UNSAFE.mp4): Second worker crosses barricade and climbs down ladder without breathing apparatus, becoming disoriented inside pit (non-graphic).",  
+ nextNode: "S06\_DEBRIEF"  
+ },  
+  
+ S06\_DEBRIEF: {  
+ id: "S06\_DEBRIEF",  
+ type: "debrief",  
+ title: "After-Action Debrief"  
+ }  
+ };  
+  
+ const INITIAL\_FLAGS = {  
+ permit\_and\_host\_verified: false,  
+ stratified\_air\_tested: false,  
+ electrical\_condition\_verified: false,  
+ attendant\_and\_rescue\_staged: false,  
+ shortcut\_taken: false,  
+ unsafe\_rescue\_attempted: false  
+ };  
+  
+ let state = {  
+ currentNodeId: "S01\_OPEN",  
+ depiction: "professional",  
+ muted: false,  
+ flags: { ...INITIAL\_FLAGS },  
+ history: \[\]  
+ };  
+  
+ const videoEl = document.getElementById("sceneVideo");  
+ const fallbackStageEl = document.getElementById("fallbackStage");  
+ const sceneIdBadgeEl = document.getElementById("sceneIdBadge");  
+ const sceneTitleEl = document.getElementById("sceneTitle");  
+ const alarmBannerEl = document.getElementById("alarmBanner");  
+ const captionTextEl = document.getElementById("captionText");  
+ const decisionPanelEl = document.getElementById("decisionPanel");  
+ const debriefPanelEl = document.getElementById("debriefPanel");  
+ const stageViewportEl = document.getElementById("stageViewport");  
+ const btnPlayPauseEl = document.getElementById("btnPlayPause");  
+ const btnUndoEl = document.getElementById("btnUndo");  
+ const btnMuteEl = document.getElementById("btnMute");  
+  
+ function renderNode(nodeId) {  
+ state.currentNodeId = nodeId;  
+ const node = SCENE\_GRAPH\[nodeId\];  
+  
+ if (node.type === "debrief") {  
+ openDebrief();  
+ return;  
+ }  
+  
+ stageViewportEl.style.display = "flex";  
+ debriefPanelEl.classList.remove("active");  
+  
+ if (node.type === "decision") {  
+ videoEl.pause();  
+ showDecisionPanel(node);  
+ updateSidebar();  
+ return;  
+ }  
+  
+ decisionPanelEl.classList.remove("active");  
+ sceneIdBadgeEl.textContent = node.id;  
+ sceneTitleEl.textContent = node.title;  
+ alarmBannerEl.classList.toggle("visible", Boolean(node.alarm));  
+ captionTextEl.textContent = node.caption\[state.depiction\] || node.caption.professional;  
+  
+ fallbackStageEl.classList.remove("active");  
+ videoEl.style.display = "block";  
+ videoEl.muted = state.muted;  
+ videoEl.src = node.videoFile;  
+ videoEl.load();  
+  
+ videoEl.play().then(() =\> {  
+ btnPlayPauseEl.textContent = "❚❚ Pause Scene (Space)";  
+ }).catch(() =\> {  
+ btnPlayPauseEl.textContent = "▶ Play Scene (Space)";  
+ });  
+  
+ updateSidebar();  
+ }  
+  
+ videoEl.addEventListener("error", () =\> {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (\!node || node.type \!== "video") return;  
+ videoEl.style.display = "none";  
+ fallbackStageEl.classList.add("active");  
+ document.getElementById("fallbackFilePill").textContent = \`LOCAL CLIP NOT FOUND: ${node.videoFile}\`;  
+ document.getElementById("fallbackHeading").textContent = \`${node.id} — ${node.title}\`;  
+ document.getElementById("fallbackDesc").textContent = node.caption\[state.depiction\];  
+ document.getElementById("fallbackVisualCue").textContent = node.fallbackCue;  
+ btnPlayPauseEl.textContent = "▶ Storyboard Ready";  
+ });  
+  
+ videoEl.addEventListener("ended", () =\> {  
+ btnPlayPauseEl.textContent = "▶ Replay Scene (Space)";  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.nextNode) {  
+ renderNode(node.nextNode);  
+ }  
+ });  
+  
+ function showDecisionPanel(decisionNode) {  
+ sceneIdBadgeEl.textContent = decisionNode.id;  
+ sceneTitleEl.textContent = decisionNode.kicker;  
+ document.getElementById("decisionKicker").textContent = decisionNode.kicker;  
+ document.getElementById("decisionPrompt").textContent = decisionNode.prompt;  
+  
+ const grid = document.getElementById("optionsGrid");  
+ grid.innerHTML = "";  
+  
+ decisionNode.options.forEach((opt) =\> {  
+ const btn = document.createElement("button");  
+ btn.className = "option-btn";  
+ btn.innerHTML = \`  
+ \<span class="option-key"\>${opt.key}\</span\>  
+ \<span\>${opt.label}\</span\>  
+ \`;  
+ btn.onclick = () =\> selectOption(decisionNode, opt);  
+ grid.appendChild(btn);  
+ });  
+  
+ decisionPanelEl.classList.add("active");  
+ }  
+  
+ function selectOption(decisionNode, option) {  
+ state.history.push({  
+ nodeId: decisionNode.id,  
+ kicker: decisionNode.kicker,  
+ prompt: decisionNode.prompt,  
+ option: option,  
+ snapshotFlags: { ...state.flags }  
+ });  
+  
+ Object.assign(state.flags, option.flags);  
+ btnUndoEl.disabled = state.history.length === 0;  
+  
+ renderNode(option.nextNode);  
+ }  
+  
+ function undoLastDecision() {  
+ if (state.history.length === 0) return;  
+ const last = state.history.pop();  
+ state.flags = { ...last.snapshotFlags };  
+ btnUndoEl.disabled = state.history.length === 0;  
+ renderNode(last.nodeId);  
+ }  
+  
+ function togglePlayPause() {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (\!node || node.type \!== "video") return;  
+ if (videoEl.paused) {  
+ videoEl.play().catch(() =\> {});  
+ btnPlayPauseEl.textContent = "❚❚ Pause Scene (Space)";  
+ } else {  
+ videoEl.pause();  
+ btnPlayPauseEl.textContent = "▶ Play Scene (Space)";  
+ }  
+ }  
+  
+ function replayScene() {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (\!node || node.type \!== "video") return;  
+ videoEl.currentTime = 0;  
+ videoEl.play().catch(() =\> {});  
+ btnPlayPauseEl.textContent = "❚❚ Pause Scene (Space)";  
+ }  
+  
+ function advanceFromScene() {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "video" && node.nextNode) {  
+ videoEl.pause();  
+ renderNode(node.nextNode);  
+ }  
+ }  
+  
+ function toggleDecisionOverlay() {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "video" && node.nextNode) {  
+ videoEl.pause();  
+ btnPlayPauseEl.textContent = "▶ Play Scene (Space)";  
+ renderNode(node.nextNode);  
+ }  
+ }  
+  
+ function setDepiction(level) {  
+ state.depiction = level;  
+ document.querySelectorAll(".seg-btn").forEach((btn) =\> {  
+ btn.classList.toggle("active", btn.dataset.depiction === level);  
+ });  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "video") {  
+ captionTextEl.textContent = node.caption\[state.depiction\];  
+ document.getElementById("fallbackDesc").textContent = node.caption\[state.depiction\];  
+ }  
+ }  
+  
+ function toggleMute() {  
+ state.muted = \!state.muted;  
+ videoEl.muted = state.muted;  
+ btnMuteEl.textContent = state.muted ? "ð Sound Off" : "ð Sound On";  
+ }  
+  
+ function toggleFullscreen() {  
+ if (\!document.fullscreenElement) {  
+ document.documentElement.requestFullscreen().catch(() =\> {});  
+ } else {  
+ document.exitFullscreen().catch(() =\> {});  
+ }  
+ }  
+  
+ function restartScenario() {  
+ state.flags = { ...INITIAL\_FLAGS };  
+ state.history = \[\];  
+ btnUndoEl.disabled = true;  
+ renderNode("S01\_OPEN");  
+ }  
+  
+ function openDebrief() {  
+ videoEl.pause();  
+ stageViewportEl.style.display = "none";  
+ decisionPanelEl.classList.remove("active");  
+ debriefPanelEl.classList.add("active");  
+  
+ const banner = document.getElementById("debriefOutcomeBanner");  
+ const title = document.getElementById("debriefOutcomeTitle");  
+ const summary = document.getElementById("debriefOutcomeSummary");  
+  
+ banner.className = "outcome-banner";  
+  
+ if (state.flags.unsafe\_rescue\_attempted) {  
+ banner.classList.add("danger");  
+ title.textContent = "Critical Outcome: Compounded Confined-Space Casualty";  
+ summary.textContent = "An initial pre-entry or electrical shortcut led to an entrant becoming unresponsive, and an impulsive, unequipped rescue attempt created a second victim inside the hazardous atmosphere.";  
+ } else if (state.flags.shortcut\_taken) {  
+ banner.classList.add("warn");  
+ title.textContent = "Exposure Triggered: Pre-Entry / Electrical Shortcut Corrected During Emergency";  
+ summary.textContent = "Bypassing stratified atmospheric testing or electrical/cable verification resulted in an in-vault emergency. Disciplined topside emergency activation prevented a second casualty.";  
+ } else if (  
+ state.flags.permit\_and\_host\_verified &&  
+ state.flags.stratified\_air\_tested &&  
+ state.flags.electrical\_condition\_verified &&  
+ state.flags.attendant\_and\_rescue\_staged  
+ ) {  
+ title.textContent = "Compliant Execution: All OSHA & NFPA Controls Verified";  
+ summary.textContent = "The crew coordinated with the controlling employer, verified stratified atmospheric readings, inspected aged vault cables (NFPA 70B), confirmed LOTO/absence-of-voltage (NFPA 70E), and staged non-entry retrieval.";  
+ } else {  
+ banner.classList.add("warn");  
+ title.textContent = "Debrief Opened Mid-Scenario";  
+ summary.textContent = "Review the decisions made so far below, or return to the stage to complete the remaining branches.";  
+ }  
+  
+ const list = document.getElementById("debriefDecisionList");  
+ list.innerHTML = "";  
+  
+ if (state.history.length === 0) {  
+ list.innerHTML = \`\<div class="review-item" style="color:var(--text-muted);"\>No crew decisions have been recorded yet.\</div\>\`;  
+ return;  
+ }  
+  
+ state.history.forEach((item, idx) =\> {  
+ const div = document.createElement("div");  
+ div.className = "review-item";  
+ const tagClass = item.option.compliant  
+ ? "tag-compliant"  
+ : item.option.flags.unsafe\_rescue\_attempted  
+ ? "tag-critical"  
+ : "tag-exposure";  
+ const tagText = item.option.compliant  
+ ? "Compliant Control"  
+ : item.option.flags.unsafe\_rescue\_attempted  
+ ? "Critical Violation"  
+ : "Uncontrolled Exposure";  
+  
+ div.innerHTML = \`  
+ \<div class="review-item-header"\>  
+ \<strong\>Step ${idx + 1}: ${item.kicker}\</strong\>  
+ \<span class="tag-pill ${tagClass}"\>${tagText}\</span\>  
+ \</div\>  
+ \<div style="margin-bottom:6px;"\>\<strong\>Selected (${item.option.key}):\</strong\> ${item.option.label}\</div\>  
+ \<div style="color:\#cbd5e1; font-size:0.92rem;"\>${item.option.rationale}\</div\>  
+ \<div class="standard-cite"\>${item.option.standard}\</div\>  
+ \`;  
+ list.appendChild(div);  
+ });  
+ }  
+  
+ function closeDebrief() {  
+ debriefPanelEl.classList.remove("active");  
+ stageViewportEl.style.display = "flex";  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "decision") {  
+ decisionPanelEl.classList.add("active");  
+ }  
+ }  
+  
+ function updateSidebar() {  
+ const flagLabels = \[  
+ { key: "permit\_and\_host\_verified", label: "Host & Permit Verified", risk: false },  
+ { key: "stratified\_air\_tested", label: "Stratified Air Tested", risk: false },  
+ { key: "electrical\_condition\_verified", label: "70E / 70B Verified", risk: false },  
+ { key: "attendant\_and\_rescue\_staged", label: "Attendant & Retrieval", risk: false },  
+ { key: "shortcut\_taken", label: "Shortcut Exposure", risk: true },  
+ { key: "unsafe\_rescue\_attempted", label: "Unsafe Entry Rescue", risk: true }  
+ \];  
+  
+ const flagGrid = document.getElementById("flagGrid");  
+ flagGrid.innerHTML = "";  
+ flagLabels.forEach((f) =\> {  
+ const val = state.flags\[f.key\];  
+ const row = document.createElement("div");  
+ row.className = "flag-row";  
+ const badgeClass = val ? (f.risk ? "flag-risk" : "flag-true") : "flag-false";  
+ row.innerHTML = \`  
+ \<span\>${f.label}\</span\>  
+ \<span class="flag-val ${badgeClass}"\>${val ? "YES" : "NO"}\</span\>  
+ \`;  
+ flagGrid.appendChild(row);  
+ });  
+  
+ const historyLog = document.getElementById("historyLog");  
+ if (state.history.length === 0) {  
+ historyLog.innerHTML = \`\<div class="history-entry" style="color:var(--text-muted);"\>No decisions recorded yet.\</div\>\`;  
+ } else {  
+ historyLog.innerHTML = "";  
+ state.history.forEach((h, i) =\> {  
+ const entry = document.createElement("div");  
+ entry.className = "history-entry";  
+ entry.innerHTML = \`\<strong\>${i + 1}. ${h.nodeId} \&rarr; Choice ${h.option.key}\</strong\>\<br\>\<span style="color:var(--text-muted);"\>${h.option.standard}\</span\>\`;  
+ historyLog.appendChild(entry);  
+ });  
+ }  
+ }  
+  
+ document.addEventListener("keydown", (e) =\> {  
+ if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;  
+ const key = e.key.toLowerCase();  
+  
+ if (key === " ") {  
+ e.preventDefault();  
+ togglePlayPause();  
+ } else if (key === "n") {  
+ advanceFromScene();  
+ } else if (key === "r") {  
+ replayScene();  
+ } else if (key === "p") {  
+ toggleDecisionOverlay();  
+ } else if (key === "z") {  
+ undoLastDecision();  
+ } else if (key === "d") {  
+ if (debriefPanelEl.classList.contains("active")) closeDebrief();  
+ else openDebrief();  
+ } else if (key === "f") {  
+ toggleFullscreen();  
+ } else if (key === "m") {  
+ toggleMute();  
+ } else if (\["a", "b", "c", "d", "1", "2", "3", "4"\].includes(key)) {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "decision") {  
+ const map = { "1": "A", "2": "B", "3": "C", "4": "D", a: "A", b: "B", c: "C", d: "D" };  
+ const chosenKey = map\[key\];  
+ const opt = node.options.find((o) =\> o.key === chosenKey);  
+ if (opt) selectOption(node, opt);  
+ }  
+ }  
+ });  
+  
+ renderNode("S01\_OPEN");  
+ \</script\>  
+\</body\>  "Bhttps://drive.google.com/open?id=1YENcexCt3oepYmBrMluPScEEAZqSp8hy*#
+!1YENcexCt3oepYmBrMluPScEEAZqSp8hy2	text/htmlr � �����\<\!DOCTYPE html\>  
+\<html lang="en"\>  
+\<head\>  
+ \<meta charset="UTF-8" /\>  
+ \<meta name="viewport" content="width=device-width, initial-scale=1.0" /\>  
+ \<title\>THE NEXT MOVE — Scenario 01: The Underground Vault\</title\>  
+ \<style\>  
+ :root {  
+ --bg-primary: \#0b0f17;  
+ --bg-panel: \#131a26;  
+ --bg-card: \#1a2333;  
+ --bg-card-hover: \#222e42;  
+ --border: \#2b384f;  
+ --text-main: \#f1f5f9;  
+ --text-muted: \#94a3b8;  
+ --accent-yellow: \#facc15;  
+ --accent-yellow-dim: rgba(250, 204, 21, 0.14);  
+ --accent-blue: \#38bdf8;  
+ --status-green: \#22c55e;  
+ --status-green-dim: rgba(34, 197, 94, 0.15);  
+ --status-amber: \#f59e0b;  
+ --status-amber-dim: rgba(245, 158, 11, 0.15);  
+ --status-red: \#ef4444;  
+ --status-red-dim: rgba(239, 68, 68, 0.15);  
+ --radius: 10px;  
+ --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;  
+ --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;  
+ }  
+  
+ \* { box-sizing: border-box; margin: 0; padding: 0; }  
+  
+ body {  
+ background: var(--bg-primary);  
+ color: var(--text-main);  
+ font-family: var(--font-sans);  
+ min-height: 100vh;  
+ display: flex;  
+ flex-direction: column;  
+ line-height: 1.5;  
+ overflow-x: hidden;  
+ }  
+  
+ /\* Top Facilitator Bar \*/  
+ header {  
+ background: var(--bg-panel);  
+ border-bottom: 1px solid var(--border);  
+ padding: 12px 20px;  
+ display: flex;  
+ flex-wrap: wrap;  
+ align-items: center;  
+ justify-content: space-between;  
+ gap: 12px;  
+ z-index: 20;  
+ }  
+  
+ .brand {  
+ display: flex;  
+ align-items: center;  
+ gap: 12px;  
+ }  
+  
+ .badge-hazard {  
+ background: var(--accent-yellow);  
+ color: \#090d16;  
+ font-weight: 800;  
+ font-size: 0.78rem;  
+ letter-spacing: 0.08em;  
+ padding: 4px 10px;  
+ border-radius: 4px;  
+ text-transform: uppercase;  
+ }  
+  
+ .brand-title h1 {  
+ font-size: 1.15rem;  
+ font-weight: 700;  
+ letter-spacing: 0.02em;  
+ }  
+  
+ .brand-title span {  
+ font-size: 0.82rem;  
+ color: var(--text-muted);  
+ }  
+  
+ .toolbar {  
+ display: flex;  
+ flex-wrap: wrap;  
+ align-items: center;  
+ gap: 10px;  
+ }  
+  
+ .control-group {  
+ display: flex;  
+ align-items: center;  
+ background: var(--bg-primary);  
+ border: 1px solid var(--border);  
+ border-radius: 8px;  
+ padding: 3px;  
+ gap: 2px;  
+ }  
+  
+ .control-group label {  
+ font-size: 0.75rem;  
+ color: var(--text-muted);  
+ padding: 0 8px;  
+ font-weight: 600;  
+ text-transform: uppercase;  
+ letter-spacing: 0.04em;  
+ }  
+  
+ button {  
+ font-family: inherit;  
+ cursor: pointer;  
+ border: 1px solid transparent;  
+ border-radius: 6px;  
+ font-weight: 600;  
+ transition: all 0.15s ease;  
+ }  
+  
+ .seg-btn {  
+ background: transparent;  
+ color: var(--text-muted);  
+ padding: 6px 10px;  
+ font-size: 0.8rem;  
+ }  
+  
+ .seg-btn.active {  
+ background: var(--bg-card-hover);  
+ color: var(--accent-yellow);  
+ border-color: var(--border);  
+ }  
+  
+ .btn-tool {  
+ background: var(--bg-card);  
+ color: var(--text-main);  
+ border-color: var(--border);  
+ padding: 7px 12px;  
+ font-size: 0.82rem;  
+ display: inline-flex;  
+ align-items: center;  
+ gap: 6px;  
+ }  
+  
+ .btn-tool:hover:not(:disabled) {  
+ background: var(--bg-card-hover);  
+ border-color: \#475569;  
+ }  
+  
+ .btn-tool:disabled {  
+ opacity: 0.45;  
+ cursor: not-allowed;  
+ }  
+  
+ .btn-primary {  
+ background: var(--accent-yellow);  
+ color: \#0b0f17;  
+ padding: 10px 18px;  
+ font-size: 0.95rem;  
+ font-weight: 700;  
+ }  
+  
+ .btn-primary:hover:not(:disabled) {  
+ background: \#fde047;  
+ }  
+  
+ .btn-danger {  
+ background: var(--status-red-dim);  
+ color: \#fca5a5;  
+ border-color: rgba(239, 68, 68, 0.4);  
+ }  
+  
+ .btn-danger:hover {  
+ background: rgba(239, 68, 68, 0.25);  
+ }  
+  
+ /\* Main Workspace Layout \*/  
+ .workspace {  
+ flex: 1;  
+ display: grid;  
+ grid-template-columns: 1fr 340px;  
+ gap: 16px;  
+ padding: 16px 20px;  
+ max-width: 1680px;  
+ width: 100%;  
+ margin: 0 auto;  
+ }  
+  
+ @media (max-width: 1080px) {  
+ .workspace {  
+ grid-template-columns: 1fr;  
+ }  
+ }  
+  
+ /\* Stage Area \*/  
+ .stage-column {  
+ display: flex;  
+ flex-direction: column;  
+ gap: 14px;  
+ }  
+  
+ .viewport-card {  
+ background: var(--bg-panel);  
+ border: 1px solid var(--border);  
+ border-radius: var(--radius);  
+ overflow: hidden;  
+ display: flex;  
+ flex-direction: column;  
+ }  
+  
+ .scene-banner {  
+ padding: 10px 16px;  
+ background: \#0f1520;  
+ border-bottom: 1px solid var(--border);  
+ display: flex;  
+ align-items: center;  
+ justify-content: space-between;  
+ gap: 12px;  
+ }  
+  
+ .scene-id-tag {  
+ font-family: var(--font-mono);  
+ font-size: 0.82rem;  
+ color: var(--accent-blue);  
+ background: rgba(56, 189, 248, 0.12);  
+ padding: 3px 8px;  
+ border-radius: 4px;  
+ font-weight: 700;  
+ }  
+  
+ .alarm-banner {  
+ display: none;  
+ background: var(--status-red);  
+ color: \#fff;  
+ font-weight: 800;  
+ font-size: 0.85rem;  
+ letter-spacing: 0.06em;  
+ padding: 4px 12px;  
+ border-radius: 4px;  
+ animation: pulseAlarm 1.2s infinite;  
+ }  
+  
+ .alarm-banner.visible {  
+ display: inline-flex;  
+ align-items: center;  
+ gap: 6px;  
+ }  
+  
+ @keyframes pulseAlarm {  
+ 0%, 100% { opacity: 1; }  
+ 50% { opacity: 0.55; }  
+ }  
+  
+ .media-stage {  
+ position: relative;  
+ width: 100%;  
+ aspect-ratio: 16 / 9;  
+ background: \#05080d;  
+ display: flex;  
+ align-items: center;  
+ justify-content: center;  
+ }  
+  
+ video {  
+ width: 100%;  
+ height: 100%;  
+ object-fit: cover;  
+ display: block;  
+ }  
+  
+ /\* Honest Fallback Card when local MP4 is missing \*/  
+ .fallback-stage {  
+ display: none;  
+ flex-direction: column;  
+ justify-content: center;  
+ align-items: flex-start;  
+ padding: 32px 40px;  
+ width: 100%;  
+ height: 100%;  
+ background: radial-gradient(circle at top right, \#1e293b 0%, \#090d16 75%);  
+ border-bottom: 1px solid var(--border);  
+ }  
+  
+ .fallback-stage.active {  
+ display: flex;  
+ }  
+  
+ .fallback-pill {  
+ font-family: var(--font-mono);  
+ font-size: 0.78rem;  
+ color: var(--accent-yellow);  
+ background: var(--accent-yellow-dim);  
+ border: 1px solid rgba(250, 204, 21, 0.35);  
+ padding: 4px 10px;  
+ border-radius: 4px;  
+ margin-bottom: 14px;  
+ }  
+  
+ .fallback-stage h2 {  
+ font-size: 1.55rem;  
+ margin-bottom: 10px;  
+ }  
+  
+ .fallback-stage p {  
+ color: \#cbd5e1;  
+ font-size: 1.05rem;  
+ max-width: 760px;  
+ margin-bottom: 16px;  
+ }  
+  
+ .fallback-cue {  
+ background: rgba(15, 23, 42, 0.85);  
+ border-left: 4px solid var(--accent-blue);  
+ padding: 12px 16px;  
+ border-radius: 0 8px 8px 0;  
+ font-size: 0.92rem;  
+ color: var(--text-muted);  
+ max-width: 760px;  
+ }  
+  
+ /\* Subtitle / Field Observation Bar \*/  
+ .caption-bar {  
+ padding: 14px 18px;  
+ background: var(--bg-panel);  
+ border-top: 1px solid var(--border);  
+ display: flex;  
+ flex-direction: column;  
+ gap: 6px;  
+ }  
+  
+ .caption-label {  
+ font-size: 0.75rem;  
+ text-transform: uppercase;  
+ letter-spacing: 0.06em;  
+ color: var(--accent-yellow);  
+ font-weight: 700;  
+ }  
+  
+ .caption-text {  
+ font-size: 1.08rem;  
+ color: var(--text-main);  
+ }  
+  
+ /\* Playback Transport Controls \*/  
+ .transport-bar {  
+ padding: 12px 18px;  
+ background: \#0f1520;  
+ border-top: 1px solid var(--border);  
+ display: flex;  
+ flex-wrap: wrap;  
+ align-items: center;  
+ justify-content: space-between;  
+ gap: 10px;  
+ }  
+  
+ .transport-left, .transport-right {  
+ display: flex;  
+ flex-wrap: wrap;  
+ align-items: center;  
+ gap: 8px;  
+ }  
+  
+ /\* Decision Gate Panel \*/  
+ .decision-panel {  
+ background: var(--bg-panel);  
+ border: 2px solid var(--accent-yellow);  
+ border-radius: var(--radius);  
+ padding: 20px;  
+ display: none;  
+ flex-direction: column;  
+ gap: 16px;  
+ }  
+  
+ .decision-panel.active {  
+ display: flex;  
+ }  
+  
+ .decision-header {  
+ display: flex;  
+ justify-content: space-between;  
+ align-items: flex-start;  
+ gap: 12px;  
+ }  
+  
+ .decision-kicker {  
+ font-size: 0.8rem;  
+ font-weight: 800;  
+ text-transform: uppercase;  
+ letter-spacing: 0.08em;  
+ color: var(--accent-yellow);  
+ }  
+  
+ .decision-prompt {  
+ font-size: 1.25rem;  
+ font-weight: 700;  
+ margin-top: 4px;  
+ }  
+  
+ .facilitator-note {  
+ font-size: 0.88rem;  
+ color: var(--text-muted);  
+ background: var(--bg-primary);  
+ padding: 8px 12px;  
+ border-radius: 6px;  
+ border: 1px solid var(--border);  
+ }  
+  
+ .options-grid {  
+ display: grid;  
+ grid-template-columns: 1fr;  
+ gap: 10px;  
+ }  
+  
+ .option-btn {  
+ display: flex;  
+ align-items: flex-start;  
+ gap: 14px;  
+ text-align: left;  
+ background: var(--bg-card);  
+ color: var(--text-main);  
+ border: 1px solid var(--border);  
+ padding: 14px 16px;  
+ border-radius: 8px;  
+ font-size: 1.02rem;  
+ line-height: 1.45;  
+ }  
+  
+ .option-btn:hover {  
+ background: var(--bg-card-hover);  
+ border-color: var(--accent-yellow);  
+ transform: translateY(-1px);  
+ }  
+  
+ .option-key {  
+ background: var(--bg-primary);  
+ color: var(--accent-yellow);  
+ border: 1px solid var(--border);  
+ font-family: var(--font-mono);  
+ font-weight: 800;  
+ font-size: 0.95rem;  
+ min-width: 32px;  
+ height: 32px;  
+ display: inline-flex;  
+ align-items: center;  
+ justify-content: center;  
+ border-radius: 6px;  
+ flex-shrink: 0;  
+ }  
+  
+ /\* Debrief Screen \*/  
+ .debrief-panel {  
+ display: none;  
+ flex-direction: column;  
+ gap: 18px;  
+ background: var(--bg-panel);  
+ border: 1px solid var(--border);  
+ border-radius: var(--radius);  
+ padding: 24px;  
+ }  
+  
+ .debrief-panel.active {  
+ display: flex;  
+ }  
+  
+ .debrief-top {  
+ display: flex;  
+ flex-wrap: wrap;  
+ justify-content: space-between;  
+ align-items: center;  
+ gap: 12px;  
+ border-bottom: 1px solid var(--border);  
+ padding-bottom: 14px;  
+ }  
+  
+ .outcome-banner {  
+ padding: 16px 18px;  
+ border-radius: 8px;  
+ border-left: 5px solid var(--status-green);  
+ background: var(--status-green-dim);  
+ }  
+  
+ .outcome-banner.warn {  
+ border-left-color: var(--status-amber);  
+ background: var(--status-amber-dim);  
+ }  
+  
+ .outcome-banner.danger {  
+ border-left-color: var(--status-red);  
+ background: var(--status-red-dim);  
+ }  
+  
+ .outcome-banner h3 {  
+ font-size: 1.15rem;  
+ margin-bottom: 4px;  
+ }  
+  
+ .debrief-section h4 {  
+ font-size: 0.92rem;  
+ text-transform: uppercase;  
+ letter-spacing: 0.06em;  
+ color: var(--text-muted);  
+ margin-bottom: 10px;  
+ }  
+  
+ .review-list {  
+ display: flex;  
+ flex-direction: column;  
+ gap: 10px;  
+ }  
+  
+ .review-item {  
+ background: var(--bg-card);  
+ border: 1px solid var(--border);  
+ border-radius: 8px;  
+ padding: 14px 16px;  
+ }  
+  
+ .review-item-header {  
+ display: flex;  
+ justify-content: space-between;  
+ align-items: center;  
+ gap: 8px;  
+ margin-bottom: 6px;  
+ }  
+  
+ .tag-pill {  
+ font-size: 0.75rem;  
+ font-weight: 700;  
+ padding: 2px 8px;  
+ border-radius: 4px;  
+ text-transform: uppercase;  
+ }  
+  
+ .tag-compliant { background: var(--status-green-dim); color: \#86efac; }  
+ .tag-exposure { background: var(--status-amber-dim); color: \#fcd34d; }  
+ .tag-critical { background: var(--status-red-dim); color: \#fca5a5; }  
+  
+ .standard-cite {  
+ font-family: var(--font-mono);  
+ font-size: 0.8rem;  
+ color: var(--accent-blue);  
+ margin-top: 6px;  
+ }  
+  
+ /\* Instructor Console Sidebar \*/  
+ aside.console-sidebar {  
+ background: var(--bg-panel);  
+ border: 1px solid var(--border);  
+ border-radius: var(--radius);  
+ padding: 16px;  
+ display: flex;  
+ flex-direction: column;  
+ gap: 16px;  
+ height: fit-content;  
+ }  
+  
+ .sidebar-block h3 {  
+ font-size: 0.82rem;  
+ text-transform: uppercase;  
+ letter-spacing: 0.06em;  
+ color: var(--text-muted);  
+ margin-bottom: 8px;  
+ border-bottom: 1px solid var(--border);  
+ padding-bottom: 6px;  
+ }  
+  
+ .flag-grid {  
+ display: flex;  
+ flex-direction: column;  
+ gap: 6px;  
+ }  
+  
+ .flag-row {  
+ display: flex;  
+ justify-content: space-between;  
+ align-items: center;  
+ font-size: 0.82rem;  
+ background: var(--bg-primary);  
+ padding: 6px 10px;  
+ border-radius: 6px;  
+ border: 1px solid var(--border);  
+ }  
+  
+ .flag-val {  
+ font-family: var(--font-mono);  
+ font-size: 0.75rem;  
+ font-weight: 700;  
+ padding: 2px 6px;  
+ border-radius: 4px;  
+ }  
+  
+ .flag-true { background: var(--status-green-dim); color: \#86efac; }  
+ .flag-false { background: \#1e293b; color: var(--text-muted); }  
+ .flag-risk { background: var(--status-red-dim); color: \#fca5a5; }  
+  
+ .history-log {  
+ display: flex;  
+ flex-direction: column;  
+ gap: 8px;  
+ max-height: 240px;  
+ overflow-y: auto;  
+ }  
+  
+ .history-entry {  
+ background: var(--bg-primary);  
+ border: 1px solid var(--border);  
+ padding: 8px 10px;  
+ border-radius: 6px;  
+ font-size: 0.82rem;  
+ }  
+  
+ .shortcut-table {  
+ width: 100%;  
+ font-size: 0.78rem;  
+ color: var(--text-muted);  
+ border-collapse: collapse;  
+ }  
+  
+ .shortcut-table td {  
+ padding: 3px 0;  
+ }  
+  
+ .shortcut-table kbd {  
+ background: var(--bg-primary);  
+ border: 1px solid var(--border);  
+ border-radius: 4px;  
+ padding: 1px 6px;  
+ font-family: var(--font-mono);  
+ color: var(--text-main);  
+ font-size: 0.75rem;  
+ }  
+  
+ footer {  
+ padding: 12px 20px;  
+ border-top: 1px solid var(--border);  
+ background: var(--bg-panel);  
+ font-size: 0.78rem;  
+ color: var(--text-muted);  
+ display: flex;  
+ flex-wrap: wrap;  
+ justify-content: space-between;  
+ gap: 8px;  
+ }  
+ \</style\>  
+\</head\>  
+\<body\>  
+  
+ \<header\>  
+ \<div class="brand"\>  
+ \<span class="badge-hazard"\>THE NEXT MOVE\</span\>  
+ \<div class="brand-title"\>  
+ \<h1\>Scenario 01: The Underground Vault\</h1\>  
+ \<span\>Facilitated Crew Safety Exercise · 10–15 Min\</span\>  
+ \</div\>  
+ \</div\>  
+  
+ \<div class="toolbar"\>  
+ \<div class="control-group" role="group" aria-label="Depiction Level"\>  
+ \<label\>Depiction\</label\>  
+ \<button class="seg-btn active" data-depiction="professional" onclick="setDepiction('professional')"\>Professional\</button\>  
+ \<button class="seg-btn" data-depiction="realistic" onclick="setDepiction('realistic')"\>Realistic (Non-Graphic)\</button\>  
+ \<button class="seg-btn" data-depiction="intense" onclick="setDepiction('intense')"\>Intense (Non-Graphic)\</button\>  
+ \</div\>  
+  
+ \<button class="btn-tool" id="btnMute" onclick="toggleMute()"\>ð Sound On\</button\>  
+ \<button class="btn-tool" onclick="toggleFullscreen()"\>⛶ Fullscreen (F)\</button\>  
+ \<button class="btn-tool" onclick="openDebrief()"\>ð Debrief (D)\</button\>  
+ \<button class="btn-tool btn-danger" onclick="restartScenario()"\>↺ Restart\</button\>  
+ \</div\>  
+ \</header\>  
+  
+ \<main class="workspace"\>  
+ \<\!-- Left / Primary Stage --\>  
+ \<div class="stage-column"\>  
+  
+ \<\!-- Video & Story Viewport --\>  
+ \<section class="viewport-card" id="stageViewport"\>  
+ \<div class="scene-banner"\>  
+ \<div style="display:flex; align-items:center; gap:10px;"\>  
+ \<span class="scene-id-tag" id="sceneIdBadge"\>S01\_OPEN\</span\>  
+ \<strong id="sceneTitle"\>Arrival \&amp; Jobsite Assessment\</strong\>  
+ \</div\>  
+ \<span class="alarm-banner" id="alarmBanner"\>⚠ MULTI-GAS MONITOR ALARM\</span\>  
+ \</div\>  
+  
+ \<div class="media-stage"\>  
+ \<video id="sceneVideo" playsinline preload="metadata"\>\</video\>  
+  
+ \<div class="fallback-stage" id="fallbackStage"\>  
+ \<span class="fallback-pill" id="fallbackFilePill"\>MEDIA PENDING: media/S02\_SHORTCUT.mp4\</span\>  
+ \<h2 id="fallbackHeading"\>Storyboard Preview\</h2\>  
+ \<p id="fallbackDesc"\>\</p\>  
+ \<div class="fallback-cue" id="fallbackVisualCue"\>\</div\>  
+ \</div\>  
+ \</div\>  
+  
+ \<div class="caption-bar"\>  
+ \<span class="caption-label" id="captionLabel"\>Field Observation \&amp; Crew Dialogue\</span\>  
+ \<div class="caption-text" id="captionText"\>Loading scenario...\</div\>  
+ \</div\>  
+  
+ \<div class="transport-bar"\>  
+ \<div class="transport-left"\>  
+ \<button class="btn-primary" id="btnPlayPause" onclick="togglePlayPause()"\>▶ Play Scene (Space)\</button\>  
+ \<button class="btn-tool" id="btnReplay" onclick="replayScene()"\>↺ Replay (R)\</button\>  
+ \<button class="btn-tool" id="btnNext" onclick="advanceFromScene()"\>Next / Skip to Decision ▶ (N)\</button\>  
+ \</div\>  
+ \<div class="transport-right"\>  
+ \<button class="btn-tool" id="btnToggleDecision" onclick="toggleDecisionOverlay()"\>Pause \&amp; Show Decisions (P)\</button\>  
+ \<button class="btn-tool" id="btnUndo" onclick="undoLastDecision()" disabled\>↶ Undo (Z)\</button\>  
+ \</div\>  
+ \</div\>  
+ \</section\>  
+  
+ \<\!-- Decision Gate Panel (Hidden during active video playback unless triggered) --\>  
+ \<section class="decision-panel" id="decisionPanel" aria-live="polite"\>  
+ \<div class="decision-header"\>  
+ \<div\>  
+ \<div class="decision-kicker" id="decisionKicker"\>Decision Point 01\</div\>  
+ \<div class="decision-prompt" id="decisionPrompt"\>\</div\>  
+ \</div\>  
+ \</div\>  
+ \<div class="facilitator-note"\>  
+ \<strong\>Facilitator Note:\</strong\> Have the crew debate all options before selecting. Choices are not labeled right or wrong immediately—consequences unfold in subsequent scenes.  
+ \</div\>  
+ \<div class="options-grid" id="optionsGrid"\>\</div\>  
+ \</section\>  
+  
+ \<\!-- End-of-Scenario OSHA & NFPA Debrief View --\>  
+ \<section class="debrief-panel" id="debriefPanel"\>  
+ \<div class="debrief-top"\>  
+ \<div\>  
+ \<span class="badge-hazard"\>After-Action Safety Review\</span\>  
+ \<h2 style="margin-top:6px;"\>Scenario 01 Debrief — Regulatory \&amp; Field Analysis\</h2\>  
+ \</div\>  
+ \<div style="display:flex; gap:8px;"\>  
+ \<button class="btn-tool" onclick="closeDebrief()"\>← Return to Stage\</button\>  
+ \<button class="btn-primary" onclick="restartScenario()"\>Run Scenario Again\</button\>  
+ \</div\>  
+ \</div\>  
+  
+ \<div class="outcome-banner" id="debriefOutcomeBanner"\>  
+ \<h3 id="debriefOutcomeTitle"\>Outcome Summary\</h3\>  
+ \<p id="debriefOutcomeSummary"\>\</p\>  
+ \</div\>  
+  
+ \<div class="debrief-section"\>  
+ \<h4\>Crew Decision Path \&amp; Code Alignment (OSHA / NFPA 70 / 70E / 70B)\</h4\>  
+ \<div class="review-list" id="debriefDecisionList"\>\</div\>  
+ \</div\>  
+  
+ \<div class="debrief-section"\>  
+ \<h4\>Key Takeaways for Tailgate Discussion\</h4\>  
+ \<div class="review-item"\>  
+ \<ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px; color:\#cbd5e1;"\>  
+ \<li\>\<strong\>Absence of immediate injury is not proof of safety:\</strong\> A shortcut may produce zero symptoms on initial entry while leaving the crew exposed to stratified gases, energized adjacent circuits, or degraded splices.\</li\>  
+ \<li\>\<strong\>OSHA 29 CFR 1926 Subpart AA:\</strong\> Never rely on another contractor's previous-day paperwork or a single opening-level air reading. Verify classification with the controlling employer and test top, middle, and bottom in sequence (O2 \&rarr; flammable \&rarr; toxic).\</li\>  
+ \<li\>\<strong\>NFPA 70, 70E \&amp; 70B:\</strong\> Inspect aged vault cables and supports before disturbing them (70B), establish an Electrically Safe Work Condition or proper shock/arc boundaries on adjacent feeders (70E), and respect conduit fill and bending radii (70).\</li\>  
+ \<li\>\<strong\>Emergency Rescue Discipline:\</strong\> Never enter an alarming or unverified confined space to perform an impulsive rescue—activate site emergency response and use non-entry retrieval.\</li\>  
+ \</ul\>  
+ \</div\>  
+ \</div\>  
+ \</section\>  
+  
+ \</div\>  
+  
+ \<\!-- Right / Instructor Console Sidebar --\>  
+ \<aside class="console-sidebar"\>  
+ \<div class="sidebar-block"\>  
+ \<h3\>Live Scenario State Flags\</h3\>  
+ \<div class="flag-grid" id="flagGrid"\>\</div\>  
+ \</div\>  
+  
+ \<div class="sidebar-block"\>  
+ \<h3\>Decision History\</h3\>  
+ \<div class="history-log" id="historyLog"\>  
+ \<div class="history-entry" style="color:var(--text-muted);"\>No decisions recorded yet.\</div\>  
+ \</div\>  
+ \</div\>  
+  
+ \<div class="sidebar-block"\>  
+ \<h3\>Facilitator Keyboard Shortcuts\</h3\>  
+ \<table class="shortcut-table"\>  
+ \<tr\>\<td\>\<kbd\>Space\</kbd\>\</td\>\<td\>Play / Pause video\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>N\</kbd\>\</td\>\<td\>Next / Advance to decision\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>R\</kbd\>\</td\>\<td\>Replay current scene\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>P\</kbd\>\</td\>\<td\>Pause \&amp; reveal choices\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>A\</kbd\>–\<kbd\>D\</kbd\> / \<kbd\>1\</kbd\>–\<kbd\>4\</kbd\>\</td\>\<td\>Select crew decision\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>Z\</kbd\>\</td\>\<td\>Undo last decision\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>D\</kbd\>\</td\>\<td\>Open / Close Debrief\</td\>\</tr\>  
+ \<tr\>\<td\>\<kbd\>F\</kbd\>\</td\>\<td\>Toggle Fullscreen\</td\>\</tr\>  
+ \</table\>  
+ \</div\>  
+ \</aside\>  
+ \</main\>  
+  
+ \<footer\>  
+ \<span\>THE NEXT MOVE · Training Supplement Only — Always verify site-specific permits, LOTO, and rescue plans.\</span\>  
+ \<span\>Standards Reference: OSHA 29 CFR 1926 Subpart AA · NFPA 70 · NFPA 70E · NFPA 70B\</span\>  
+ \</footer\>  
+  
+ \<script\>  
+ const SCENE\_GRAPH = {  
+ S01\_OPEN: {  
+ id: "S01\_OPEN",  
+ type: "video",  
+ title: "Arrival & Jobsite Assessment",  
+ videoFile: "media/S01\_OPEN.mp4",  
+ alarm: false,  
+ caption: {  
+ professional: "Two electricians arrive at the barricaded underground electrical vault during a scheduled plant shutdown. Another contractor pulled cable here yesterday without incident, and the crew is under pressure to finish before 16:00.",  
+ realistic: "Two electricians arrive at the barricaded underground electrical vault during a tight plant shutdown window. Yesterday's contractor reported no issues inside, creating pressure to enter and pull conductors immediately.",  
+ intense: "Shutdown clock is ticking at the barricaded below-grade vault. Yesterday's crew left the cover open and reported no problems—tempting the electricians to skip re-evaluation."  
+ },  
+ fallbackCue: "Visual Reference (S01\_OPEN.mp4): Outdoor industrial processing site in diffuse daylight, steel pipe racks, cable reels, red-and-white temporary barricades around rectangular below-grade vault opening; two workers in yellow hard hats and high-vis vests.",  
+ nextNode: "D01\_ENTRY"  
+ },  
+  
+ D01\_ENTRY: {  
+ id: "D01\_ENTRY",  
+ type: "decision",  
+ kicker: "Decision Gate 01 · Pre-Entry Evaluation",  
+ prompt: "Another contractor worked inside this vault yesterday with no issues, and shutdown ends at 16:00. What is your crew's next move?",  
+ options: \[  
+ {  
+ key: "A",  
+ label: "Verify space classification with the controlling employer, execute a fresh entry permit, run stratified gas tests (O2, LEL, toxics), inspect existing vault cable condition/isolation, and stage retrieval.",  
+ compliant: true,  
+ flags: {  
+ permit\_and\_host\_verified: true,  
+ stratified\_air\_tested: true,  
+ attendant\_and\_rescue\_staged: true  
+ },  
+ standard: "OSHA 29 CFR 1926.1203–1204 & .1211 | NFPA 70E Art. 110",  
+ rationale: "Full regulatory compliance: never inherit another employer's prior-day permit without host coordination, stratified testing from top to bottom, and staged non-entry rescue.",  
+ nextNode: "S02\_CORRECT\_PREP"  
+ },  
+ {  
+ key: "B",  
+ label: "Review yesterday's entry log to confirm conditions haven't changed, do a visual check from topside, and begin staging pull rope at the ladder.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: OSHA 29 CFR 1926.1203(e) & .1204(e) (Independent Re-Evaluation & Testing)",  
+ rationale: "Relying on another contractor's prior-day paperwork ignores overnight gas migration, water intrusion, or energized system changes.",  
+ nextNode: "S02\_SHORTCUT"  
+ },  
+ {  
+ key: "C",  
+ label: "Drop a ventilation blower duct into the opening, take a multi-gas reading right at the top rim, and enter once the meter reads 20.9% O2.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: OSHA 29 CFR 1926.1204(e)(2) (Stratified Testing & Forced-Air Limits)",  
+ rationale: "Testing only at the opening misses heavier-than-air gases settled at the vault floor, and ventilation alone does not reclassify a permit space without documented demonstration.",  
+ nextNode: "S02\_SHORTCUT"  
+ },  
+ {  
+ key: "D",  
+ label: "Have one electrician climb down the ladder for a 60-second look at the conduit path before bringing over the meter and permit binder.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: OSHA 29 CFR 1926.1202 & .1204 (Breaking Plane = Entry)",  
+ rationale: "Breaking the plane of the vault opening with any part of the body constitutes entry and requires full atmospheric testing and authorization beforehand.",  
+ nextNode: "S02\_SHORTCUT"  
+ }  
+ \]  
+ },  
+  
+ S02\_CORRECT\_PREP: {  
+ id: "S02\_CORRECT\_PREP",  
+ type: "video",  
+ title: "Compliant Pre-Entry Setup & Stratified Testing",  
+ videoFile: "media/S02\_CORRECT\_PREP.mp4",  
+ alarm: false,  
+ caption: {  
+ professional: "Staying outside the barricade, the electricians review the vault single-line drawing, lower a tethered sample pump hose to bottom, middle, and top elevations, and stage the retrieval tripod.",  
+ realistic: "Staying outside the barricade, the crew logs stratified gas readings across all vault elevations, confirms host-employer isolation records, and stages non-entry rescue gear.",  
+ intense: "Disciplined stop-work execution: the crew holds the perimeter, tests the vault floor with a sample pump, and verifies rescue readiness before crossing the barrier."  
+ },  
+ fallbackCue: "Visual Reference (S02\_CORRECT\_PREP.mp4): Two workers remain outside red-and-white barricades, unfold drawings, lower tethered gas-meter sample line into pit, and stage retrieval tripod.",  
+ nextNode: "D02\_WORK\_PREP"  
+ },  
+  
+ S02\_SHORTCUT: {  
+ id: "S02\_SHORTCUT",  
+ type: "video",  
+ title: "Unverified Entry Under Shutdown Pressure",  
+ videoFile: "media/S02\_SHORTCUT.mp4",  
+ alarm: false,  
+ caption: {  
+ professional: "Bypassing full stratified testing and electrical verification, an electrician climbs down the vault ladder with pulling gear. Initially, the air seems clear and work begins without incident.",  
+ realistic: "Without full bottom-level gas profiling or feeder verification, the entrant descends the vault ladder to rig the pull. No immediate symptoms occur—creating a false sense of security.",  
+ intense: "Under schedule pressure, the entrant climbs into the unverified vault. Everything appears normal at first as pulling rope is fed toward the lower duct bank."  
+ },  
+ fallbackCue: "Visual Reference (S02\_SHORTCUT.mp4): One worker crosses barricade and descends vault ladder with cable-pulling rope while partner watches from topside without retrieval tripod.",  
+ nextNode: "S04\_ALARM"  
+ },  
+  
+ D02\_WORK\_PREP: {  
+ id: "D02\_WORK\_PREP",  
+ type: "decision",  
+ kicker: "Decision Gate 02 · Vault Electrical & Cable Integrity",  
+ prompt: "Air readings are clear at all levels and the entry permit is signed. Inside the damp vault, aged existing feeder splices sit right next to your pull conduit. How do you proceed?",  
+ options: \[  
+ {  
+ key: "A",  
+ label: "Inspect the aged cables and supports for brittle insulation or moisture (NFPA 70B), verify LOTO and absence-of-voltage on adjacent feeders (NFPA 70E), and confirm bend-radius/pulling limits (NFPA 70).",  
+ compliant: true,  
+ flags: {  
+ electrical\_condition\_verified: true  
+ },  
+ standard: "NFPA 70B Ch. 11/15 | NFPA 70E Art. 120 & 130 | NFPA 70 Art. 300/314",  
+ rationale: "Full electrical compliance: pre-work condition inspection prevents disturbing degraded insulation, while verified LOTO/absence-of-voltage eliminates shock and arc-flash exposure.",  
+ nextNode: "S03\_SAFE\_WORK"  
+ },  
+ {  
+ key: "B",  
+ label: "Feed the pull rope carefully past the existing splices without touching them so you don't lose shutdown time requesting feeder verification.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: NFPA 70E Art. 120.5 (Verification of Electrically Safe Work Condition) & NFPA 70B",  
+ rationale: "Assuming adjacent vault conductors are de-energized or mechanically sound without testing exposes the entrant to an arc fault when pulling tension shifts the bundle.",  
+ nextNode: "S04\_ALARM"  
+ },  
+ {  
+ key: "C",  
+ label: "Drape a standard rubber mat over the nearest splice and start pulling the new conductors with the tugger.",  
+ compliant: false,  
+ flags: {  
+ shortcut\_taken: true  
+ },  
+ standard: "Missed: NFPA 70E Art. 130.7 (Rated Insulating Protective Equipment) & NFPA 70B",  
+ rationale: "Unverified voltage ratings and uninspected, moisture-compromised splices can fail catastrophically under mechanical pulling loads.",  
+ nextNode: "S04\_ALARM"  
+ }  
+ \]  
+ },  
+  
+ S03\_SAFE\_WORK: {  
+ id: "S03\_SAFE\_WORK",  
+ type: "video",  
+ title: "Controlled Conductor Pull & Continuous Monitoring",  
+ videoFile: "media/S03\_SAFE\_WORK.mp4",  
+ alarm: false,  
+ caption: {  
+ professional: "With adjacent circuits verified de-energized and locked out, aged cables inspected, and continuous gas monitoring active at the topside attendant station, the crew completes the pull safely.",  
+ realistic: "Continuous atmospheric telemetry remains green, LOTO locks are verified, and the entrant completes the conductor pull cleanly inside the dry, well-lit vault.",  
+ intense: "Every safeguard holds: verified zero-energy state, continuous four-gas monitoring, and clear attendant communication bring the crew out safely on schedule."  
+ },  
+ fallbackCue: "Visual Reference (S03\_SAFE\_WORK.mp4): Entrant completes conductor pull cleanly in vault while topside attendant monitors calibrated gas detector and maintains visual contact.",  
+ nextNode: "S06\_DEBRIEF"  
+ },  
+  
+ S04\_ALARM: {  
+ id: "S04\_ALARM",  
+ type: "video",  
+ title: "Delayed Hazard Exposure & Multi-Gas Alarm",  
+ videoFile: "media/S04\_ALARM.mp4",  
+ alarm: true,  
+ caption: {  
+ professional: "Midway through the pull, disturbing silt and cable ducts releases a trapped pocket of heavier-than-air gas (or triggers an insulation fault). The entrant slumps against the vault wall as the topside monitor alarms.",  
+ realistic: "As pulling tension shifts the lower cable tray, trapped toxic/oxygen-deficient gas displaces breathing air at the vault floor. The entrant collapses against the wall while the four-gas alarm sounds.",  
+ intense: "ALARM TRIGGERED: Disturbed vault residue and unverified conditions cause a sudden atmospheric/electrical emergency. The entrant becomes unresponsive at the bottom of the ladder."  
+ },  
+ fallbackCue: "Visual Reference (S04\_ALARM.mp4): Multi-gas detector flashes red alarm at vault rim; entrant slumps unresponsive against concrete vault wall (non-graphic depiction).",  
+ nextNode: "D03\_RESPONSE"  
+ },  
+  
+ D03\_RESPONSE: {  
+ id: "D03\_RESPONSE",  
+ type: "decision",  
+ kicker: "Decision Gate 03 · Emergency Response",  
+ prompt: "Your partner is unresponsive at the bottom of the vault and the four-gas monitor is alarming. What do you do?",  
+ options: \[  
+ {  
+ key: "A",  
+ label: "Stay outside the barricade, immediately activate the plant emergency alarm/radio rescue services, and operate non-entry retrieval (or external isolation) without entering.",  
+ compliant: true,  
+ flags: {  
+ unsafe\_rescue\_attempted: false  
+ },  
+ standard: "OSHA 29 CFR 1926.1204(i) & .1211 (Non-Entry Rescue & Attendant Duties)",  
+ rationale: "Correct emergency action: the attendant never enters an unverified or hazardous atmosphere. Immediate rescue activation and non-entry retrieval prevent a double fatality.",  
+ nextNode: "S05\_OUTCOME\_SAFE"  
+ },  
+ {  
+ key: "B",  
+ label: "Climb down the ladder immediately to hook onto his harness and drag him out before he loses more oxygen.",  
+ compliant: false,  
+ flags: {  
+ unsafe\_rescue\_attempted: true  
+ },  
+ standard: "Violation: OSHA 29 CFR 1926.1209(d) & .1211 (Unauthorized Entry Rescue)",  
+ rationale: "Over 60% of confined-space fatalities are would-be rescuers who enter without SCBA or atmospheric clearance.",  
+ nextNode: "S05\_OUTCOME\_UNSAFE"  
+ },  
+ {  
+ key: "C",  
+ label: "Hold your breath, push the blower hose down toward him, and climb halfway down the ladder to reach his shoulder.",  
+ compliant: false,  
+ flags: {  
+ unsafe\_rescue\_attempted: true  
+ },  
+ standard: "Violation: OSHA 29 CFR 1926.1209 & .1211 (Breaking Plane Without Rescue PPE)",  
+ rationale: "Holding your breath in an oxygen-deficient or toxic atmosphere causes rapid incapacitation within seconds.",  
+ nextNode: "S05\_OUTCOME\_UNSAFE"  
+ }  
+ \]  
+ },  
+  
+ S05\_OUTCOME\_SAFE: {  
+ id: "S05\_OUTCOME\_SAFE",  
+ type: "video",  
+ title: "Controlled Topside Emergency Activation",  
+ videoFile: "media/S05\_OUTCOME\_SAFE.mp4",  
+ alarm: true,  
+ caption: {  
+ professional: "The topside electrician holds position outside the barricade, broadcasts the exact vault location and gas alarm readings on the plant emergency channel, and guides trained SCBA rescue personnel in.",  
+ realistic: "Resisting the urge to climb in, the attendant activates site emergency response, maintains perimeter control, and directs equipped rescue technicians to extract the entrant.",  
+ intense: "Disciplined emergency response prevents a second casualty: site rescue arrives with SCBA and tripod retrieval while the attendant keeps unauthorized personnel clear."  
+ },  
+ fallbackCue: "Visual Reference (S05\_OUTCOME\_SAFE.mp4): Topside worker remains outside barricade speaking into two-way radio as trained emergency rescue team arrives with SCBA gear.",  
+ nextNode: "S06\_DEBRIEF"  
+ },  
+  
+ S05\_OUTCOME\_UNSAFE: {  
+ id: "S05\_OUTCOME\_UNSAFE",  
+ type: "video",  
+ title: "Compounded Casualty — Impulsive Entry Rescue",  
+ videoFile: "media/S05\_OUTCOME\_UNSAFE.mp4",  
+ alarm: true,  
+ caption: {  
+ professional: "Crossing the barricade without respiratory protection, the second electrician descends the ladder and is rapidly overcome by the same hazardous atmosphere—leaving two workers down inside the vault.",  
+ realistic: "Within seconds of descending below the vault rim without SCBA, the would-be rescuer loses coordination on the ladder and collapses beside the first entrant.",  
+ intense: "CRITICAL CONSEQUENCE: Entering without SCBA turns a single-worker emergency into a two-worker entrapment before site rescue has even been notified."  
+ },  
+ fallbackCue: "Visual Reference (S05\_OUTCOME\_UNSAFE.mp4): Second worker crosses barricade and climbs down ladder without breathing apparatus, becoming disoriented inside pit (non-graphic).",  
+ nextNode: "S06\_DEBRIEF"  
+ },  
+  
+ S06\_DEBRIEF: {  
+ id: "S06\_DEBRIEF",  
+ type: "debrief",  
+ title: "After-Action Debrief"  
+ }  
+ };  
+  
+ const INITIAL\_FLAGS = {  
+ permit\_and\_host\_verified: false,  
+ stratified\_air\_tested: false,  
+ electrical\_condition\_verified: false,  
+ attendant\_and\_rescue\_staged: false,  
+ shortcut\_taken: false,  
+ unsafe\_rescue\_attempted: false  
+ };  
+  
+ let state = {  
+ currentNodeId: "S01\_OPEN",  
+ depiction: "professional",  
+ muted: false,  
+ flags: { ...INITIAL\_FLAGS },  
+ history: \[\]  
+ };  
+  
+ const videoEl = document.getElementById("sceneVideo");  
+ const fallbackStageEl = document.getElementById("fallbackStage");  
+ const sceneIdBadgeEl = document.getElementById("sceneIdBadge");  
+ const sceneTitleEl = document.getElementById("sceneTitle");  
+ const alarmBannerEl = document.getElementById("alarmBanner");  
+ const captionTextEl = document.getElementById("captionText");  
+ const decisionPanelEl = document.getElementById("decisionPanel");  
+ const debriefPanelEl = document.getElementById("debriefPanel");  
+ const stageViewportEl = document.getElementById("stageViewport");  
+ const btnPlayPauseEl = document.getElementById("btnPlayPause");  
+ const btnUndoEl = document.getElementById("btnUndo");  
+ const btnMuteEl = document.getElementById("btnMute");  
+  
+ function renderNode(nodeId) {  
+ state.currentNodeId = nodeId;  
+ const node = SCENE\_GRAPH\[nodeId\];  
+  
+ if (node.type === "debrief") {  
+ openDebrief();  
+ return;  
+ }  
+  
+ stageViewportEl.style.display = "flex";  
+ debriefPanelEl.classList.remove("active");  
+  
+ if (node.type === "decision") {  
+ videoEl.pause();  
+ showDecisionPanel(node);  
+ updateSidebar();  
+ return;  
+ }  
+  
+ decisionPanelEl.classList.remove("active");  
+ sceneIdBadgeEl.textContent = node.id;  
+ sceneTitleEl.textContent = node.title;  
+ alarmBannerEl.classList.toggle("visible", Boolean(node.alarm));  
+ captionTextEl.textContent = node.caption\[state.depiction\] || node.caption.professional;  
+  
+ fallbackStageEl.classList.remove("active");  
+ videoEl.style.display = "block";  
+ videoEl.muted = state.muted;  
+ videoEl.src = node.videoFile;  
+ videoEl.load();  
+  
+ videoEl.play().then(() =\> {  
+ btnPlayPauseEl.textContent = "❚❚ Pause Scene (Space)";  
+ }).catch(() =\> {  
+ btnPlayPauseEl.textContent = "▶ Play Scene (Space)";  
+ });  
+  
+ updateSidebar();  
+ }  
+  
+ videoEl.addEventListener("error", () =\> {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (\!node || node.type \!== "video") return;  
+ videoEl.style.display = "none";  
+ fallbackStageEl.classList.add("active");  
+ document.getElementById("fallbackFilePill").textContent = \`LOCAL CLIP NOT FOUND: ${node.videoFile}\`;  
+ document.getElementById("fallbackHeading").textContent = \`${node.id} — ${node.title}\`;  
+ document.getElementById("fallbackDesc").textContent = node.caption\[state.depiction\];  
+ document.getElementById("fallbackVisualCue").textContent = node.fallbackCue;  
+ btnPlayPauseEl.textContent = "▶ Storyboard Ready";  
+ });  
+  
+ videoEl.addEventListener("ended", () =\> {  
+ btnPlayPauseEl.textContent = "▶ Replay Scene (Space)";  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.nextNode) {  
+ renderNode(node.nextNode);  
+ }  
+ });  
+  
+ function showDecisionPanel(decisionNode) {  
+ sceneIdBadgeEl.textContent = decisionNode.id;  
+ sceneTitleEl.textContent = decisionNode.kicker;  
+ document.getElementById("decisionKicker").textContent = decisionNode.kicker;  
+ document.getElementById("decisionPrompt").textContent = decisionNode.prompt;  
+  
+ const grid = document.getElementById("optionsGrid");  
+ grid.innerHTML = "";  
+  
+ decisionNode.options.forEach((opt) =\> {  
+ const btn = document.createElement("button");  
+ btn.className = "option-btn";  
+ btn.innerHTML = \`  
+ \<span class="option-key"\>${opt.key}\</span\>  
+ \<span\>${opt.label}\</span\>  
+ \`;  
+ btn.onclick = () =\> selectOption(decisionNode, opt);  
+ grid.appendChild(btn);  
+ });  
+  
+ decisionPanelEl.classList.add("active");  
+ }  
+  
+ function selectOption(decisionNode, option) {  
+ state.history.push({  
+ nodeId: decisionNode.id,  
+ kicker: decisionNode.kicker,  
+ prompt: decisionNode.prompt,  
+ option: option,  
+ snapshotFlags: { ...state.flags }  
+ });  
+  
+ Object.assign(state.flags, option.flags);  
+ btnUndoEl.disabled = state.history.length === 0;  
+  
+ renderNode(option.nextNode);  
+ }  
+  
+ function undoLastDecision() {  
+ if (state.history.length === 0) return;  
+ const last = state.history.pop();  
+ state.flags = { ...last.snapshotFlags };  
+ btnUndoEl.disabled = state.history.length === 0;  
+ renderNode(last.nodeId);  
+ }  
+  
+ function togglePlayPause() {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (\!node || node.type \!== "video") return;  
+ if (videoEl.paused) {  
+ videoEl.play().catch(() =\> {});  
+ btnPlayPauseEl.textContent = "❚❚ Pause Scene (Space)";  
+ } else {  
+ videoEl.pause();  
+ btnPlayPauseEl.textContent = "▶ Play Scene (Space)";  
+ }  
+ }  
+  
+ function replayScene() {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (\!node || node.type \!== "video") return;  
+ videoEl.currentTime = 0;  
+ videoEl.play().catch(() =\> {});  
+ btnPlayPauseEl.textContent = "❚❚ Pause Scene (Space)";  
+ }  
+  
+ function advanceFromScene() {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "video" && node.nextNode) {  
+ videoEl.pause();  
+ renderNode(node.nextNode);  
+ }  
+ }  
+  
+ function toggleDecisionOverlay() {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "video" && node.nextNode) {  
+ videoEl.pause();  
+ btnPlayPauseEl.textContent = "▶ Play Scene (Space)";  
+ renderNode(node.nextNode);  
+ }  
+ }  
+  
+ function setDepiction(level) {  
+ state.depiction = level;  
+ document.querySelectorAll(".seg-btn").forEach((btn) =\> {  
+ btn.classList.toggle("active", btn.dataset.depiction === level);  
+ });  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "video") {  
+ captionTextEl.textContent = node.caption\[state.depiction\];  
+ document.getElementById("fallbackDesc").textContent = node.caption\[state.depiction\];  
+ }  
+ }  
+  
+ function toggleMute() {  
+ state.muted = \!state.muted;  
+ videoEl.muted = state.muted;  
+ btnMuteEl.textContent = state.muted ? "ð Sound Off" : "ð Sound On";  
+ }  
+  
+ function toggleFullscreen() {  
+ if (\!document.fullscreenElement) {  
+ document.documentElement.requestFullscreen().catch(() =\> {});  
+ } else {  
+ document.exitFullscreen().catch(() =\> {});  
+ }  
+ }  
+  
+ function restartScenario() {  
+ state.flags = { ...INITIAL\_FLAGS };  
+ state.history = \[\];  
+ btnUndoEl.disabled = true;  
+ renderNode("S01\_OPEN");  
+ }  
+  
+ function openDebrief() {  
+ videoEl.pause();  
+ stageViewportEl.style.display = "none";  
+ decisionPanelEl.classList.remove("active");  
+ debriefPanelEl.classList.add("active");  
+  
+ const banner = document.getElementById("debriefOutcomeBanner");  
+ const title = document.getElementById("debriefOutcomeTitle");  
+ const summary = document.getElementById("debriefOutcomeSummary");  
+  
+ banner.className = "outcome-banner";  
+  
+ if (state.flags.unsafe\_rescue\_attempted) {  
+ banner.classList.add("danger");  
+ title.textContent = "Critical Outcome: Compounded Confined-Space Casualty";  
+ summary.textContent = "An initial pre-entry or electrical shortcut led to an entrant becoming unresponsive, and an impulsive, unequipped rescue attempt created a second victim inside the hazardous atmosphere.";  
+ } else if (state.flags.shortcut\_taken) {  
+ banner.classList.add("warn");  
+ title.textContent = "Exposure Triggered: Pre-Entry / Electrical Shortcut Corrected During Emergency";  
+ summary.textContent = "Bypassing stratified atmospheric testing or electrical/cable verification resulted in an in-vault emergency. Disciplined topside emergency activation prevented a second casualty.";  
+ } else if (  
+ state.flags.permit\_and\_host\_verified &&  
+ state.flags.stratified\_air\_tested &&  
+ state.flags.electrical\_condition\_verified &&  
+ state.flags.attendant\_and\_rescue\_staged  
+ ) {  
+ title.textContent = "Compliant Execution: All OSHA & NFPA Controls Verified";  
+ summary.textContent = "The crew coordinated with the controlling employer, verified stratified atmospheric readings, inspected aged vault cables (NFPA 70B), confirmed LOTO/absence-of-voltage (NFPA 70E), and staged non-entry retrieval.";  
+ } else {  
+ banner.classList.add("warn");  
+ title.textContent = "Debrief Opened Mid-Scenario";  
+ summary.textContent = "Review the decisions made so far below, or return to the stage to complete the remaining branches.";  
+ }  
+  
+ const list = document.getElementById("debriefDecisionList");  
+ list.innerHTML = "";  
+  
+ if (state.history.length === 0) {  
+ list.innerHTML = \`\<div class="review-item" style="color:var(--text-muted);"\>No crew decisions have been recorded yet.\</div\>\`;  
+ return;  
+ }  
+  
+ state.history.forEach((item, idx) =\> {  
+ const div = document.createElement("div");  
+ div.className = "review-item";  
+ const tagClass = item.option.compliant  
+ ? "tag-compliant"  
+ : item.option.flags.unsafe\_rescue\_attempted  
+ ? "tag-critical"  
+ : "tag-exposure";  
+ const tagText = item.option.compliant  
+ ? "Compliant Control"  
+ : item.option.flags.unsafe\_rescue\_attempted  
+ ? "Critical Violation"  
+ : "Uncontrolled Exposure";  
+  
+ div.innerHTML = \`  
+ \<div class="review-item-header"\>  
+ \<strong\>Step ${idx + 1}: ${item.kicker}\</strong\>  
+ \<span class="tag-pill ${tagClass}"\>${tagText}\</span\>  
+ \</div\>  
+ \<div style="margin-bottom:6px;"\>\<strong\>Selected (${item.option.key}):\</strong\> ${item.option.label}\</div\>  
+ \<div style="color:\#cbd5e1; font-size:0.92rem;"\>${item.option.rationale}\</div\>  
+ \<div class="standard-cite"\>${item.option.standard}\</div\>  
+ \`;  
+ list.appendChild(div);  
+ });  
+ }  
+  
+ function closeDebrief() {  
+ debriefPanelEl.classList.remove("active");  
+ stageViewportEl.style.display = "flex";  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "decision") {  
+ decisionPanelEl.classList.add("active");  
+ }  
+ }  
+  
+ function updateSidebar() {  
+ const flagLabels = \[  
+ { key: "permit\_and\_host\_verified", label: "Host & Permit Verified", risk: false },  
+ { key: "stratified\_air\_tested", label: "Stratified Air Tested", risk: false },  
+ { key: "electrical\_condition\_verified", label: "70E / 70B Verified", risk: false },  
+ { key: "attendant\_and\_rescue\_staged", label: "Attendant & Retrieval", risk: false },  
+ { key: "shortcut\_taken", label: "Shortcut Exposure", risk: true },  
+ { key: "unsafe\_rescue\_attempted", label: "Unsafe Entry Rescue", risk: true }  
+ \];  
+  
+ const flagGrid = document.getElementById("flagGrid");  
+ flagGrid.innerHTML = "";  
+ flagLabels.forEach((f) =\> {  
+ const val = state.flags\[f.key\];  
+ const row = document.createElement("div");  
+ row.className = "flag-row";  
+ const badgeClass = val ? (f.risk ? "flag-risk" : "flag-true") : "flag-false";  
+ row.innerHTML = \`  
+ \<span\>${f.label}\</span\>  
+ \<span class="flag-val ${badgeClass}"\>${val ? "YES" : "NO"}\</span\>  
+ \`;  
+ flagGrid.appendChild(row);  
+ });  
+  
+ const historyLog = document.getElementById("historyLog");  
+ if (state.history.length === 0) {  
+ historyLog.innerHTML = \`\<div class="history-entry" style="color:var(--text-muted);"\>No decisions recorded yet.\</div\>\`;  
+ } else {  
+ historyLog.innerHTML = "";  
+ state.history.forEach((h, i) =\> {  
+ const entry = document.createElement("div");  
+ entry.className = "history-entry";  
+ entry.innerHTML = \`\<strong\>${i + 1}. ${h.nodeId} \&rarr; Choice ${h.option.key}\</strong\>\<br\>\<span style="color:var(--text-muted);"\>${h.option.standard}\</span\>\`;  
+ historyLog.appendChild(entry);  
+ });  
+ }  
+ }  
+  
+ document.addEventListener("keydown", (e) =\> {  
+ if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;  
+ const key = e.key.toLowerCase();  
+  
+ if (key === " ") {  
+ e.preventDefault();  
+ togglePlayPause();  
+ } else if (key === "n") {  
+ advanceFromScene();  
+ } else if (key === "r") {  
+ replayScene();  
+ } else if (key === "p") {  
+ toggleDecisionOverlay();  
+ } else if (key === "z") {  
+ undoLastDecision();  
+ } else if (key === "d") {  
+ if (debriefPanelEl.classList.contains("active")) closeDebrief();  
+ else openDebrief();  
+ } else if (key === "f") {  
+ toggleFullscreen();  
+ } else if (key === "m") {  
+ toggleMute();  
+ } else if (\["a", "b", "c", "d", "1", "2", "3", "4"\].includes(key)) {  
+ const node = SCENE\_GRAPH\[state.currentNodeId\];  
+ if (node && node.type === "decision") {  
+ const map = { "1": "A", "2": "B", "3": "C", "4": "D", a: "A", b: "B", c: "C", d: "D" };  
+ const chosenKey = map\[key\];  
+ const opt = node.options.find((o) =\> o.key === chosenKey);  
+ if (opt) selectOption(node, opt);  
+ }  
+ }  
+ });  
+  
+ renderNode("S01\_OPEN");  
+ \</script\>  
+\</body\>  ���
+����<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>THE NEXT MOVE — Scenario 01: The Underground Vault</title>
+ <style>
+ :root {
+ --bg-primary: #0b0f17;
+ --bg-panel: #131a26;
+ --bg-card: #1a2333;
+ --bg-card-hover: #222e42;
+ --border: #2b384f;
+ --text-main: #f1f5f9;
+ --text-muted: #94a3b8;
+ --accent-yellow: #facc15;
+ --accent-yellow-dim: rgba(250, 204, 21, 0.14);
+ --accent-blue: #38bdf8;
+ --status-green: #22c55e;
+ --status-green-dim: rgba(34, 197, 94, 0.15);
+ --status-amber: #f59e0b;
+ --status-amber-dim: rgba(245, 158, 11, 0.15);
+ --status-red: #ef4444;
+ --status-red-dim: rgba(239, 68, 68, 0.15);
+ --radius: 10px;
+ --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+ --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+
+ body {
+ background: var(--bg-primary);
+ color: var(--text-main);
+ font-family: var(--font-sans);
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ line-height: 1.5;
+ overflow-x: hidden;
+ }
+
+ /* Top Facilitator Bar */
+ header {
+ background: var(--bg-panel);
+ border-bottom: 1px solid var(--border);
+ padding: 12px 20px;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ z-index: 20;
+ }
+
+ .brand {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ }
+
+ .badge-hazard {
+ background: var(--accent-yellow);
+ color: #090d16;
+ font-weight: 800;
+ font-size: 0.78rem;
+ letter-spacing: 0.08em;
+ padding: 4px 10px;
+ border-radius: 4px;
+ text-transform: uppercase;
+ }
+
+ .brand-title h1 {
+ font-size: 1.15rem;
+ font-weight: 700;
+ letter-spacing: 0.02em;
+ }
+
+ .brand-title span {
+ font-size: 0.82rem;
+ color: var(--text-muted);
+ }
+
+ .toolbar {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 10px;
+ }
+
+ .control-group {
+ display: flex;
+ align-items: center;
+ background: var(--bg-primary);
+ border: 1px solid var(--border);
+ border-radius: 8px;
+ padding: 3px;
+ gap: 2px;
+ }
+
+ .control-group label {
+ font-size: 0.75rem;
+ color: var(--text-muted);
+ padding: 0 8px;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ }
+
+ button {
+ font-family: inherit;
+ cursor: pointer;
+ border: 1px solid transparent;
+ border-radius: 6px;
+ font-weight: 600;
+ transition: all 0.15s ease;
+ }
+
+ .seg-btn {
+ background: transparent;
+ color: var(--text-muted);
+ padding: 6px 10px;
+ font-size: 0.8rem;
+ }
+
+ .seg-btn.active {
+ background: var(--bg-card-hover);
+ color: var(--accent-yellow);
+ border-color: var(--border);
+ }
+
+ .btn-tool {
+ background: var(--bg-card);
+ color: var(--text-main);
+ border-color: var(--border);
+ padding: 7px 12px;
+ font-size: 0.82rem;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ }
+
+ .btn-tool:hover:not(:disabled) {
+ background: var(--bg-card-hover);
+ border-color: #475569;
+ }
+
+ .btn-tool:disabled {
+ opacity: 0.45;
+ cursor: not-allowed;
+ }
+
+ .btn-primary {
+ background: var(--accent-yellow);
+ color: #0b0f17;
+ padding: 10px 18px;
+ font-size: 0.95rem;
+ font-weight: 700;
+ }
+
+ .btn-primary:hover:not(:disabled) {
+ background: #fde047;
+ }
+
+ .btn-danger {
+ background: var(--status-red-dim);
+ color: #fca5a5;
+ border-color: rgba(239, 68, 68, 0.4);
+ }
+
+ .btn-danger:hover {
+ background: rgba(239, 68, 68, 0.25);
+ }
+
+ /* Main Workspace Layout */
+ .workspace {
+ flex: 1;
+ display: grid;
+ grid-template-columns: 1fr 340px;
+ gap: 16px;
+ padding: 16px 20px;
+ max-width: 1680px;
+ width: 100%;
+ margin: 0 auto;
+ }
+
+ @media (max-width: 1080px) {
+ .workspace {
+ grid-template-columns: 1fr;
+ }
+ }
+
+ /* Stage Area */
+ .stage-column {
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ }
+
+ .viewport-card {
+ background: var(--bg-panel);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ }
+
+ .scene-banner {
+ padding: 10px 16px;
+ background: #0f1520;
+ border-bottom: 1px solid var(--border);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ }
+
+ .scene-id-tag {
+ font-family: var(--font-mono);
+ font-size: 0.82rem;
+ color: var(--accent-blue);
+ background: rgba(56, 189, 248, 0.12);
+ padding: 3px 8px;
+ border-radius: 4px;
+ font-weight: 700;
+ }
+
+ .alarm-banner {
+ display: none;
+ background: var(--status-red);
+ color: #fff;
+ font-weight: 800;
+ font-size: 0.85rem;
+ letter-spacing: 0.06em;
+ padding: 4px 12px;
+ border-radius: 4px;
+ animation: pulseAlarm 1.2s infinite;
+ }
+
+ .alarm-banner.visible {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ }
+
+ @keyframes pulseAlarm {
+ 0%, 100% { opacity: 1; }
+ 50% { opacity: 0.55; }
+ }
+
+ .media-stage {
+ position: relative;
+ width: 100%;
+ aspect-ratio: 16 / 9;
+ background: #05080d;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+
+ video {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ display: block;
+ }
+
+ /* Honest Fallback Card when local MP4 is missing */
+ .fallback-stage {
+ display: none;
+ flex-direction: column;
+ justify-content: center;
+ align-items: flex-start;
+ padding: 32px 40px;
+ width: 100%;
+ height: 100%;
+ background: radial-gradient(circle at top right, #1e293b 0%, #090d16 75%);
+ border-bottom: 1px solid var(--border);
+ }
+
+ .fallback-stage.active {
+ display: flex;
+ }
+
+ .fallback-pill {
+ font-family: var(--font-mono);
+ font-size: 0.78rem;
+ color: var(--accent-yellow);
+ background: var(--accent-yellow-dim);
+ border: 1px solid rgba(250, 204, 21, 0.35);
+ padding: 4px 10px;
+ border-radius: 4px;
+ margin-bottom: 14px;
+ }
+
+ .fallback-stage h2 {
+ font-size: 1.55rem;
+ margin-bottom: 10px;
+ }
+
+ .fallback-stage p {
+ color: #cbd5e1;
+ font-size: 1.05rem;
+ max-width: 760px;
+ margin-bottom: 16px;
+ }
+
+ .fallback-cue {
+ background: rgba(15, 23, 42, 0.85);
+ border-left: 4px solid var(--accent-blue);
+ padding: 12px 16px;
+ border-radius: 0 8px 8px 0;
+ font-size: 0.92rem;
+ color: var(--text-muted);
+ max-width: 760px;
+ }
+
+ /* Subtitle / Field Observation Bar */
+ .caption-bar {
+ padding: 14px 18px;
+ background: var(--bg-panel);
+ border-top: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+
+ .caption-label {
+ font-size: 0.75rem;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: var(--accent-yellow);
+ font-weight: 700;
+ }
+
+ .caption-text {
+ font-size: 1.08rem;
+ color: var(--text-main);
+ }
+
+ /* Playback Transport Controls */
+ .transport-bar {
+ padding: 12px 18px;
+ background: #0f1520;
+ border-top: 1px solid var(--border);
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ }
+
+ .transport-left, .transport-right {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 8px;
+ }
+
+ /* Decision Gate Panel */
+ .decision-panel {
+ background: var(--bg-panel);
+ border: 2px solid var(--accent-yellow);
+ border-radius: var(--radius);
+ padding: 20px;
+ display: none;
+ flex-direction: column;
+ gap: 16px;
+ }
+
+ .decision-panel.active {
+ display: flex;
+ }
+
+ .decision-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 12px;
+ }
+
+ .decision-kicker {
+ font-size: 0.8rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ color: var(--accent-yellow);
+ }
+
+ .decision-prompt {
+ font-size: 1.25rem;
+ font-weight: 700;
+ margin-top: 4px;
+ }
+
+ .facilitator-note {
+ font-size: 0.88rem;
+ color: var(--text-muted);
+ background: var(--bg-primary);
+ padding: 8px 12px;
+ border-radius: 6px;
+ border: 1px solid var(--border);
+ }
+
+ .options-grid {
+ display: grid;
+ grid-template-columns: 1fr;
+ gap: 10px;
+ }
+
+ .option-btn {
+ display: flex;
+ align-items: flex-start;
+ gap: 14px;
+ text-align: left;
+ background: var(--bg-card);
+ color: var(--text-main);
+ border: 1px solid var(--border);
+ padding: 14px 16px;
+ border-radius: 8px;
+ font-size: 1.02rem;
+ line-height: 1.45;
+ }
+
+ .option-btn:hover {
+ background: var(--bg-card-hover);
+ border-color: var(--accent-yellow);
+ transform: translateY(-1px);
+ }
+
+ .option-key {
+ background: var(--bg-primary);
+ color: var(--accent-yellow);
+ border: 1px solid var(--border);
+ font-family: var(--font-mono);
+ font-weight: 800;
+ font-size: 0.95rem;
+ min-width: 32px;
+ height: 32px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ border-radius: 6px;
+ flex-shrink: 0;
+ }
+
+ /* Debrief Screen */
+ .debrief-panel {
+ display: none;
+ flex-direction: column;
+ gap: 18px;
+ background: var(--bg-panel);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 24px;
+ }
+
+ .debrief-panel.active {
+ display: flex;
+ }
+
+ .debrief-top {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 12px;
+ border-bottom: 1px solid var(--border);
+ padding-bottom: 14px;
+ }
+
+ .outcome-banner {
+ padding: 16px 18px;
+ border-radius: 8px;
+ border-left: 5px solid var(--status-green);
+ background: var(--status-green-dim);
+ }
+
+ .outcome-banner.warn {
+ border-left-color: var(--status-amber);
+ background: var(--status-amber-dim);
+ }
+
+ .outcome-banner.danger {
+ border-left-color: var(--status-red);
+ background: var(--status-red-dim);
+ }
+
+ .outcome-banner h3 {
+ font-size: 1.15rem;
+ margin-bottom: 4px;
+ }
+
+ .debrief-section h4 {
+ font-size: 0.92rem;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: var(--text-muted);
+ margin-bottom: 10px;
+ }
+
+ .review-list {
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ }
+
+ .review-item {
+ background: var(--bg-card);
+ border: 1px solid var(--border);
+ border-radius: 8px;
+ padding: 14px 16px;
+ }
+
+ .review-item-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ margin-bottom: 6px;
+ }
+
+ .tag-pill {
+ font-size: 0.75rem;
+ font-weight: 700;
+ padding: 2px 8px;
+ border-radius: 4px;
+ text-transform: uppercase;
+ }
+
+ .tag-compliant { background: var(--status-green-dim); color: #86efac; }
+ .tag-exposure { background: var(--status-amber-dim); color: #fcd34d; }
+ .tag-critical { background: var(--status-red-dim); color: #fca5a5; }
+
+ .standard-cite {
+ font-family: var(--font-mono);
+ font-size: 0.8rem;
+ color: var(--accent-blue);
+ margin-top: 6px;
+ }
+
+ /* Instructor Console Sidebar */
+ aside.console-sidebar {
+ background: var(--bg-panel);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 16px;
+ display: flex;
+ flex-direction: column;
+ gap: 16px;
+ height: fit-content;
+ }
+
+ .sidebar-block h3 {
+ font-size: 0.82rem;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: var(--text-muted);
+ margin-bottom: 8px;
+ border-bottom: 1px solid var(--border);
+ padding-bottom: 6px;
+ }
+
+ .flag-grid {
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+
+ .flag-row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ font-size: 0.82rem;
+ background: var(--bg-primary);
+ padding: 6px 10px;
+ border-radius: 6px;
+ border: 1px solid var(--border);
+ }
+
+ .flag-val {
+ font-family: var(--font-mono);
+ font-size: 0.75rem;
+ font-weight: 700;
+ padding: 2px 6px;
+ border-radius: 4px;
+ }
+
+ .flag-true { background: var(--status-green-dim); color: #86efac; }
+ .flag-false { background: #1e293b; color: var(--text-muted); }
+ .flag-risk { background: var(--status-red-dim); color: #fca5a5; }
+
+ .history-log {
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ max-height: 240px;
+ overflow-y: auto;
+ }
+
+ .history-entry {
+ background: var(--bg-primary);
+ border: 1px solid var(--border);
+ padding: 8px 10px;
+ border-radius: 6px;
+ font-size: 0.82rem;
+ }
+
+ .shortcut-table {
+ width: 100%;
+ font-size: 0.78rem;
+ color: var(--text-muted);
+ border-collapse: collapse;
+ }
+
+ .shortcut-table td {
+ padding: 3px 0;
+ }
+
+ .shortcut-table kbd {
+ background: var(--bg-primary);
+ border: 1px solid var(--border);
+ border-radius: 4px;
+ padding: 1px 6px;
+ font-family: var(--font-mono);
+ color: var(--text-main);
+ font-size: 0.75rem;
+ }
+
+ footer {
+ padding: 12px 20px;
+ border-top: 1px solid var(--border);
+ background: var(--bg-panel);
+ font-size: 0.78rem;
+ color: var(--text-muted);
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ gap: 8px;
+ }
+ </style>
+</head>
+<body>
+
+ <header>
+ <div class="brand">
+ <span class="badge-hazard">THE NEXT MOVE</span>
+ <div class="brand-title">
+ <h1>Scenario 01: The Underground Vault</h1>
+ <span>Facilitated Crew Safety Exercise · 10–15 Min</span>
+ </div>
+ </div>
+
+ <div class="toolbar">
+ <div class="control-group" role="group" aria-label="Depiction Level">
+ <label>Depiction</label>
+ <button class="seg-btn active" data-depiction="professional" onclick="setDepiction('professional')">Professional</button>
+ <button class="seg-btn" data-depiction="realistic" onclick="setDepiction('realistic')">Realistic (Non-Graphic)</button>
+ <button class="seg-btn" data-depiction="intense" onclick="setDepiction('intense')">Intense (Non-Graphic)</button>
+ </div>
+
+ <button class="btn-tool" id="btnMute" onclick="toggleMute()">🔊 Sound On</button>
+ <button class="btn-tool" onclick="toggleFullscreen()">⛶ Fullscreen (F)</button>
+ <button class="btn-tool" onclick="openDebrief()">📋 Debrief (D)</button>
+ <button class="btn-tool btn-danger" onclick="restartScenario()">↺ Restart</button>
+ </div>
+ </header>
+
+ <main class="workspace">
+ <!-- Left / Primary Stage -->
+ <div class="stage-column">
+
+ <!-- Video & Story Viewport -->
+ <section class="viewport-card" id="stageViewport">
+ <div class="scene-banner">
+ <div style="display:flex; align-items:center; gap:10px;">
+ <span class="scene-id-tag" id="sceneIdBadge">S01_OPEN</span>
+ <strong id="sceneTitle">Arrival &amp; Jobsite Assessment</strong>
+ </div>
+ <span class="alarm-banner" id="alarmBanner">⚠ MULTI-GAS MONITOR ALARM</span>
+ </div>
+
+ <div class="media-stage">
+ <video id="sceneVideo" playsinline preload="metadata"></video>
+
+ <div class="fallback-stage" id="fallbackStage">
+ <span class="fallback-pill" id="fallbackFilePill">MEDIA PENDING: media/S02_SHORTCUT.mp4</span>
+ <h2 id="fallbackHeading">Storyboard Preview</h2>
+ <p id="fallbackDesc"></p>
+ <div class="fallback-cue" id="fallbackVisualCue"></div>
+ </div>
+ </div>
+
+ <div class="caption-bar">
+ <span class="caption-label" id="captionLabel">Field Observation &amp; Crew Dialogue</span>
+ <div class="caption-text" id="captionText">Loading scenario...</div>
+ </div>
+
+ <div class="transport-bar">
+ <div class="transport-left">
+ <button class="btn-primary" id="btnPlayPause" onclick="togglePlayPause()">▶ Play Scene (Space)</button>
+ <button class="btn-tool" id="btnReplay" onclick="replayScene()">↺ Replay (R)</button>
+ <button class="btn-tool" id="btnNext" onclick="advanceFromScene()">Next / Skip to Decision ▶ (N)</button>
+ </div>
+ <div class="transport-right">
+ <button class="btn-tool" id="btnToggleDecision" onclick="toggleDecisionOverlay()">Pause &amp; Show Decisions (P)</button>
+ <button class="btn-tool" id="btnUndo" onclick="undoLastDecision()" disabled>↶ Undo (Z)</button>
+ </div>
+ </div>
+ </section>
+
+ <!-- Decision Gate Panel (Hidden during active video playback unless triggered) -->
+ <section class="decision-panel" id="decisionPanel" aria-live="polite">
+ <div class="decision-header">
+ <div>
+ <div class="decision-kicker" id="decisionKicker">Decision Point 01</div>
+ <div class="decision-prompt" id="decisionPrompt"></div>
+ </div>
+ </div>
+ <div class="facilitator-note">
+ <strong>Facilitator Note:</strong> Have the crew debate all options before selecting. Choices are not labeled right or wrong immediately—consequences unfold in subsequent scenes.
+ </div>
+ <div class="options-grid" id="optionsGrid"></div>
+ </section>
+
+ <!-- End-of-Scenario OSHA & NFPA Debrief View -->
+ <section class="debrief-panel" id="debriefPanel">
+ <div class="debrief-top">
+ <div>
+ <span class="badge-hazard">After-Action Safety Review</span>
+ <h2 style="margin-top:6px;">Scenario 01 Debrief — Regulatory &amp; Field Analysis</h2>
+ </div>
+ <div style="display:flex; gap:8px;">
+ <button class="btn-tool" onclick="closeDebrief()">← Return to Stage</button>
+ <button class="btn-primary" onclick="restartScenario()">Run Scenario Again</button>
+ </div>
+ </div>
+
+ <div class="outcome-banner" id="debriefOutcomeBanner">
+ <h3 id="debriefOutcomeTitle">Outcome Summary</h3>
+ <p id="debriefOutcomeSummary"></p>
+ </div>
+
+ <div class="debrief-section">
+ <h4>Crew Decision Path &amp; Code Alignment (OSHA / NFPA 70 / 70E / 70B)</h4>
+ <div class="review-list" id="debriefDecisionList"></div>
+ </div>
+
+ <div class="debrief-section">
+ <h4>Key Takeaways for Tailgate Discussion</h4>
+ <div class="review-item">
+ <ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px; color:#cbd5e1;">
+ <li><strong>Absence of immediate injury is not proof of safety:</strong> A shortcut may produce zero symptoms on initial entry while leaving the crew exposed to stratified gases, energized adjacent circuits, or degraded splices.</li>
+ <li><strong>OSHA 29 CFR 1926 Subpart AA:</strong> Never rely on another contractor's previous-day paperwork or a single opening-level air reading. Verify classification with the controlling employer and test top, middle, and bottom in sequence (O2 &rarr; flammable &rarr; toxic).</li>
+ <li><strong>NFPA 70, 70E &amp; 70B:</strong> Inspect aged vault cables and supports before disturbing them (70B), establish an Electrically Safe Work Condition or proper shock/arc boundaries on adjacent feeders (70E), and respect conduit fill and bending radii (70).</li>
+ <li><strong>Emergency Rescue Discipline:</strong> Never enter an alarming or unverified confined space to perform an impulsive rescue—activate site emergency response and use non-entry retrieval.</li>
+ </ul>
+ </div>
+ </div>
+ </section>
+
+ </div>
+
+ <!-- Right / Instructor Console Sidebar -->
+ <aside class="console-sidebar">
+ <div class="sidebar-block">
+ <h3>Live Scenario State Flags</h3>
+ <div class="flag-grid" id="flagGrid"></div>
+ </div>
+
+ <div class="sidebar-block">
+ <h3>Decision History</h3>
+ <div class="history-log" id="historyLog">
+ <div class="history-entry" style="color:var(--text-muted);">No decisions recorded yet.</div>
+ </div>
+ </div>
+
+ <div class="sidebar-block">
+ <h3>Facilitator Keyboard Shortcuts</h3>
+ <table class="shortcut-table">
+ <tr><td><kbd>Space</kbd></td><td>Play / Pause video</td></tr>
+ <tr><td><kbd>N</kbd></td><td>Next / Advance to decision</td></tr>
+ <tr><td><kbd>R</kbd></td><td>Replay current scene</td></tr>
+ <tr><td><kbd>P</kbd></td><td>Pause &amp; reveal choices</td></tr>
+ <tr><td><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd></td><td>Select crew decision</td></tr>
+ <tr><td><kbd>Z</kbd></td><td>Undo last decision</td></tr>
+ <tr><td><kbd>D</kbd></td><td>Open / Close Debrief</td></tr>
+ <tr><td><kbd>F</kbd></td><td>Toggle Fullscreen</td></tr>
+ </table>
+ </div>
+ </aside>
+ </main>
+
+ <footer>
+ <span>THE NEXT MOVE · Training Supplement Only — Always verify site-specific permits, LOTO, and rescue plans.</span>
+ <span>Standards Reference: OSHA 29 CFR 1926 Subpart AA · NFPA 70 · NFPA 70E · NFPA 70B</span>
+ </footer>
+
+ <script>
+ const SCENE_GRAPH = {
+ S01_OPEN: {
+ id: "S01_OPEN",
+ type: "video",
+ title: "Arrival & Jobsite Assessment",
+ videoFile: "media/S01_OPEN.mp4",
+ alarm: false,
+ caption: {
+ professional: "Two electricians arrive at the barricaded underground electrical vault during a scheduled plant shutdown. Another contractor pulled cable here yesterday without incident, and the crew is under pressure to finish before 16:00.",
+ realistic: "Two electricians arrive at the barricaded underground electrical vault during a tight plant shutdown window. Yesterday's contractor reported no issues inside, creating pressure to enter and pull conductors immediately.",
+ intense: "Shutdown clock is ticking at the barricaded below-grade vault. Yesterday's crew left the cover open and reported no problems—tempting the electricians to skip re-evaluation."
+ },
+ fallbackCue: "Visual Reference (S01_OPEN.mp4): Outdoor industrial processing site in diffuse daylight, steel pipe racks, cable reels, red-and-white temporary barricades around rectangular below-grade vault opening; two workers in yellow hard hats and high-vis vests.",
+ nextNode: "D01_ENTRY"
+ },
+
+ D01_ENTRY: {
+ id: "D01_ENTRY",
+ type: "decision",
+ kicker: "Decision Gate 01 · Pre-Entry Evaluation",
+ prompt: "Another contractor worked inside this vault yesterday with no issues, and shutdown ends at 16:00. What is your crew's next move?",
+ options: [
+ {
+ key: "A",
+ label: "Verify space classification with the controlling employer, execute a fresh entry permit, run stratified gas tests (O2, LEL, toxics), inspect existing vault cable condition/isolation, and stage retrieval.",
+ compliant: true,
+ flags: {
+ permit_and_host_verified: true,
+ stratified_air_tested: true,
+ attendant_and_rescue_staged: true
+ },
+ standard: "OSHA 29 CFR 1926.1203–1204 & .1211 | NFPA 70E Art. 110",
+ rationale: "Full regulatory compliance: never inherit another employer's prior-day permit without host coordination, stratified testing from top to bottom, and staged non-entry rescue.",
+ nextNode: "S02_CORRECT_PREP"
+ },
+ {
+ key: "B",
+ label: "Review yesterday's entry log to confirm conditions haven't changed, do a visual check from topside, and begin staging pull rope at the ladder.",
+ compliant: false,
+ flags: {
+ shortcut_taken: true
+ },
+ standard: "Missed: OSHA 29 CFR 1926.1203(e) & .1204(e) (Independent Re-Evaluation & Testing)",
+ rationale: "Relying on another contractor's prior-day paperwork ignores overnight gas migration, water intrusion, or energized system changes.",
+ nextNode: "S02_SHORTCUT"
+ },
+ {
+ key: "C",
+ label: "Drop a ventilation blower duct into the opening, take a multi-gas reading right at the top rim, and enter once the meter reads 20.9% O2.",
+ compliant: false,
+ flags: {
+ shortcut_taken: true
+ },
+ standard: "Missed: OSHA 29 CFR 1926.1204(e)(2) (Stratified Testing & Forced-Air Limits)",
+ rationale: "Testing only at the opening misses heavier-than-air gases settled at the vault floor, and ventilation alone does not reclassify a permit space without documented demonstration.",
+ nextNode: "S02_SHORTCUT"
+ },
+ {
+ key: "D",
+ label: "Have one electrician climb down the ladder for a 60-second look at the conduit path before bringing over the meter and permit binder.",
+ compliant: false,
+ flags: {
+ shortcut_taken: true
+ },
+ standard: "Missed: OSHA 29 CFR 1926.1202 & .1204 (Breaking Plane = Entry)",
+ rationale: "Breaking the plane of the vault opening with any part of the body constitutes entry and requires full atmospheric testing and authorization beforehand.",
+ nextNode: "S02_SHORTCUT"
+ }
+ ]
+ },
+
+ S02_CORRECT_PREP: {
+ id: "S02_CORRECT_PREP",
+ type: "video",
+ title: "Compliant Pre-Entry Setup & Stratified Testing",
+ videoFile: "media/S02_CORRECT_PREP.mp4",
+        startTime: 10,
+ alarm: false,
+ caption: {
+ professional: "Staying outside the barricade, the electricians review the vault single-line drawing, lower a tethered sample pump hose to bottom, middle, and top elevations, and stage the retrieval tripod.",
+ realistic: "Staying outside the barricade, the crew logs stratified gas readings across all vault elevations, confirms host-employer isolation records, and stages non-entry rescue gear.",
+ intense: "Disciplined stop-work execution: the crew holds the perimeter, tests the vault floor with a sample pump, and verifies rescue readiness before crossing the barrier."
+ },
+ fallbackCue: "Visual Reference (S02_CORRECT_PREP.mp4): Two workers remain outside red-and-white barricades, unfold drawings, lower tethered gas-meter sample line into pit, and stage retrieval tripod.",
+ nextNode: "D02_WORK_PREP"
+ },
+
+ S02_SHORTCUT: {
+ id: "S02_SHORTCUT",
+ type: "video",
+ title: "Unverified Entry Under Shutdown Pressure",
+ videoFile: "media/S02_SHORTCUT.mp4",
+ alarm: false,
+ caption: {
+ professional: "Bypassing full stratified testing and electrical verification, an electrician climbs down the vault ladder with pulling gear. Initially, the air seems clear and work begins without incident.",
+ realistic: "Without full bottom-level gas profiling or feeder verification, the entrant descends the vault ladder to rig the pull. No immediate symptoms occur—creating a false sense of security.",
+ intense: "Under schedule pressure, the entrant climbs into the unverified vault. Everything appears normal at first as pulling rope is fed toward the lower duct bank."
+ },
+ fallbackCue: "Visual Reference (S02_SHORTCUT.mp4): One worker crosses barricade and descends vault ladder with cable-pulling rope while partner watches from topside without retrieval tripod.",
+ nextNode: "S04_ALARM"
+ },
+
+ D02_WORK_PREP: {
+ id: "D02_WORK_PREP",
+ type: "decision",
+ kicker: "Decision Gate 02 · Vault Electrical & Cable Integrity",
+ prompt: "Air readings are clear at all levels and the entry permit is signed. Inside the damp vault, aged existing feeder splices sit right next to your pull conduit. How do you proceed?",
+ options: [
+ {
+ key: "A",
+ label: "Inspect the aged cables and supports for brittle insulation or moisture (NFPA 70B), verify LOTO and absence-of-voltage on adjacent feeders (NFPA 70E), and confirm bend-radius/pulling limits (NFPA 70).",
+ compliant: true,
+ flags: {
+ electrical_condition_verified: true
+ },
+ standard: "NFPA 70B Ch. 11/15 | NFPA 70E Art. 120 & 130 | NFPA 70 Art. 300/314",
+ rationale: "Full electrical compliance: pre-work condition inspection prevents disturbing degraded insulation, while verified LOTO/absence-of-voltage eliminates shock and arc-flash exposure.",
+ nextNode: "S03_SAFE_WORK"
+ },
+ {
+ key: "B",
+ label: "Feed the pull rope carefully past the existing splices without touching them so you don't lose shutdown time requesting feeder verification.",
+ compliant: false,
+ flags: {
+ shortcut_taken: true
+ },
+ standard: "Missed: NFPA 70E Art. 120.5 (Verification of Electrically Safe Work Condition) & NFPA 70B",
+ rationale: "Assuming adjacent vault conductors are de-energized or mechanically sound without testing exposes the entrant to an arc fault when pulling tension shifts the bundle.",
+ nextNode: "S04_ALARM"
+ },
+ {
+ key: "C",
+ label: "Drape a standard rubber mat over the nearest splice and start pulling the new conductors with the tugger.",
+ compliant: false,
+ flags: {
+ shortcut_taken: true
+ },
+ standard: "Missed: NFPA 70E Art. 130.7 (Rated Insulating Protective Equipment) & NFPA 70B",
+ rationale: "Unverified voltage ratings and uninspected, moisture-compromised splices can fail catastrophically under mechanical pulling loads.",
+ nextNode: "S04_ALARM"
+ }
+ ]
+ },
+
+ S03_SAFE_WORK: {
+ id: "S03_SAFE_WORK",
+ type: "video",
+ title: "Controlled Conductor Pull & Continuous Monitoring",
+ videoFile: "media/S03_SAFE_WORK.mp4",
+ alarm: false,
+ caption: {
+ professional: "With adjacent circuits verified de-energized and locked out, aged cables inspected, and continuous gas monitoring active at the topside attendant station, the crew completes the pull safely.",
+ realistic: "Continuous atmospheric telemetry remains green, LOTO locks are verified, and the entrant completes the conductor pull cleanly inside the dry, well-lit vault.",
+ intense: "Every safeguard holds: verified zero-energy state, continuous four-gas monitoring, and clear attendant communication bring the crew out safely on schedule."
+ },
+ fallbackCue: "Visual Reference (S03_SAFE_WORK.mp4): Entrant completes conductor pull cleanly in vault while topside attendant monitors calibrated gas detector and maintains visual contact.",
+ nextNode: "S06_DEBRIEF"
+ },
+
+ S04_ALARM: {
+ id: "S04_ALARM",
+ type: "video",
+ title: "Delayed Hazard Exposure & Multi-Gas Alarm",
+ videoFile: "media/S04_ALARM.mp4",
+ alarm: true,
+ caption: {
+ professional: "Midway through the pull, disturbing silt and cable ducts releases a trapped pocket of heavier-than-air gas (or triggers an insulation fault). The entrant slumps against the vault wall as the topside monitor alarms.",
+ realistic: "As pulling tension shifts the lower cable tray, trapped toxic/oxygen-deficient gas displaces breathing air at the vault floor. The entrant collapses against the wall while the four-gas alarm sounds.",
+ intense: "ALARM TRIGGERED: Disturbed vault residue and unverified conditions cause a sudden atmospheric/electrical emergency. The entrant becomes unresponsive at the bottom of the ladder."
+ },
+ fallbackCue: "Visual Reference (S04_ALARM.mp4): Multi-gas detector flashes red alarm at vault rim; entrant slumps unresponsive against concrete vault wall (non-graphic depiction).",
+ nextNode: "D03_RESPONSE"
+ },
+
+ D03_RESPONSE: {
+ id: "D03_RESPONSE",
+ type: "decision",
+ kicker: "Decision Gate 03 · Emergency Response",
+ prompt: "Your partner is unresponsive at the bottom of the vault and the four-gas monitor is alarming. What do you do?",
+ options: [
+ {
+ key: "A",
+ label: "Stay outside the barricade, immediately activate the plant emergency alarm/radio rescue services, and operate non-entry retrieval (or external isolation) without entering.",
+ compliant: true,
+ flags: {
+ unsafe_rescue_attempted: false
+ },
+ standard: "OSHA 29 CFR 1926.1204(i) & .1211 (Non-Entry Rescue & Attendant Duties)",
+ rationale: "Correct emergency action: the attendant never enters an unverified or hazardous atmosphere. Immediate rescue activation and non-entry retrieval prevent a double fatality.",
+ nextNode: "S05_OUTCOME_SAFE"
+ },
+ {
+ key: "B",
+ label: "Climb down the ladder immediately to hook onto his harness and drag him out before he loses more oxygen.",
+ compliant: false,
+ flags: {
+ unsafe_rescue_attempted: true
+ },
+ standard: "Violation: OSHA 29 CFR 1926.1209(d) & .1211 (Unauthorized Entry Rescue)",
+ rationale: "Over 60% of confined-space fatalities are would-be rescuers who enter without SCBA or atmospheric clearance.",
+ nextNode: "S05_OUTCOME_UNSAFE"
+ },
+ {
+ key: "C",
+ label: "Hold your breath, push the blower hose down toward him, and climb halfway down the ladder to reach his shoulder.",
+ compliant: false,
+ flags: {
+ unsafe_rescue_attempted: true
+ },
+ standard: "Violation: OSHA 29 CFR 1926.1209 & .1211 (Breaking Plane Without Rescue PPE)",
+ rationale: "Holding your breath in an oxygen-deficient or toxic atmosphere causes rapid incapacitation within seconds.",
+ nextNode: "S05_OUTCOME_UNSAFE"
+ }
+ ]
+ },
+
+ S05_OUTCOME_SAFE: {
+ id: "S05_OUTCOME_SAFE",
+ type: "video",
+ title: "Controlled Topside Emergency Activation",
+ videoFile: "media/S05_OUTCOME_SAFE.mp4",
+ alarm: true,
+ caption: {
+ professional: "The topside electrician holds position outside the barricade, broadcasts the exact vault location and gas alarm readings on the plant emergency channel, and guides trained SCBA rescue personnel in.",
+ realistic: "Resisting the urge to climb in, the attendant activates site emergency response, maintains perimeter control, and directs equipped rescue technicians to extract the entrant.",
+ intense: "Disciplined emergency response prevents a second casualty: site rescue arrives with SCBA and tripod retrieval while the attendant keeps unauthorized personnel clear."
+ },
+ fallbackCue: "Visual Reference (S05_OUTCOME_SAFE.mp4): Topside worker remains outside barricade speaking into two-way radio as trained emergency rescue team arrives with SCBA gear.",
+ nextNode: "S06_DEBRIEF"
+ },
+
+ S05_OUTCOME_UNSAFE: {
+ id: "S05_OUTCOME_UNSAFE",
+ type: "video",
+ title: "Compounded Casualty — Impulsive Entry Rescue",
+ videoFile: "media/S05_OUTCOME_UNSAFE.mp4",
+ alarm: true,
+ caption: {
+ professional: "Crossing the barricade without respiratory protection, the second electrician descends the ladder and is rapidly overcome by the same hazardous atmosphere—leaving two workers down inside the vault.",
+ realistic: "Within seconds of descending below the vault rim without SCBA, the would-be rescuer loses coordination on the ladder and collapses beside the first entrant.",
+ intense: "CRITICAL CONSEQUENCE: Entering without SCBA turns a single-worker emergency into a two-worker entrapment before site rescue has even been notified."
+ },
+ fallbackCue: "Visual Reference (S05_OUTCOME_UNSAFE.mp4): Second worker crosses barricade and climbs down ladder without breathing apparatus, becoming disoriented inside pit (non-graphic).",
+ nextNode: "S06_DEBRIEF"
+ },
+
+ S06_DEBRIEF: {
+ id: "S06_DEBRIEF",
+ type: "debrief",
+ title: "After-Action Debrief"
+ }
+ };
+
+ const INITIAL_FLAGS = {
+ permit_and_host_verified: false,
+ stratified_air_tested: false,
+ electrical_condition_verified: false,
+ attendant_and_rescue_staged: false,
+ shortcut_taken: false,
+ unsafe_rescue_attempted: false
+ };
+
+ let state = {
+ currentNodeId: "S01_OPEN",
+ depiction: "professional",
+ muted: false,
+ flags: { ...INITIAL_FLAGS },
+ history: []
+ };
+
+ const videoEl = document.getElementById("sceneVideo");
+ const fallbackStageEl = document.getElementById("fallbackStage");
+ const sceneIdBadgeEl = document.getElementById("sceneIdBadge");
+ const sceneTitleEl = document.getElementById("sceneTitle");
+ const alarmBannerEl = document.getElementById("alarmBanner");
+ const captionTextEl = document.getElementById("captionText");
+ const decisionPanelEl = document.getElementById("decisionPanel");
+ const debriefPanelEl = document.getElementById("debriefPanel");
+ const stageViewportEl = document.getElementById("stageViewport");
+ const btnPlayPauseEl = document.getElementById("btnPlayPause");
+ const btnUndoEl = document.getElementById("btnUndo");
+ const btnMuteEl = document.getElementById("btnMute");
+
+ function renderNode(nodeId) {
+ state.currentNodeId = nodeId;
+ const node = SCENE_GRAPH[nodeId];
+
+ if (node.type === "debrief") {
+ openDebrief();
+ return;
+ }
+
+ stageViewportEl.style.display = "flex";
+ debriefPanelEl.classList.remove("active");
+
+ if (node.type === "decision") {
+ videoEl.pause();
+ showDecisionPanel(node);
+ updateSidebar();
+ return;
+ }
+
+ decisionPanelEl.classList.remove("active");
+ sceneIdBadgeEl.textContent = node.id;
+ sceneTitleEl.textContent = node.title;
+ alarmBannerEl.classList.toggle("visible", Boolean(node.alarm));
+ captionTextEl.textContent = node.caption[state.depiction] || node.caption.professional;
+
+ fallbackStageEl.classList.remove("active");
+ videoEl.style.display = "block";
+ videoEl.muted = state.muted;
+ videoEl.src = node.videoFile;
+ videoEl.load();
+
+ const seekStart = () => {
+   if (node.startTime && videoEl.duration > node.startTime) {
+     videoEl.currentTime = node.startTime;
+   }
+ };
+ videoEl.onloadedmetadata = seekStart;
+
+ videoEl.play().then(() => {
+   seekStart();
+   btnPlayPauseEl.textContent = "❚❚ Pause Scene (Space)";
+ }).catch(() => {
+   btnPlayPauseEl.textContent = "▶ Play Scene (Space)";
+ });
+
+ updateSidebar();
+ }
+
+ videoEl.addEventListener("error", () => {
+ const node = SCENE_GRAPH[state.currentNodeId];
+ if (!node || node.type !== "video") return;
+ videoEl.style.display = "none";
+ fallbackStageEl.classList.add("active");
+ document.getElementById("fallbackFilePill").textContent = `LOCAL CLIP NOT FOUND: ${node.videoFile}`;
+ document.getElementById("fallbackHeading").textContent = `${node.id} — ${node.title}`;
+ document.getElementById("fallbackDesc").textContent = node.caption[state.depiction];
+ document.getElementById("fallbackVisualCue").textContent = node.fallbackCue;
+ btnPlayPauseEl.textContent = "▶ Storyboard Ready";
+ });
+
+ videoEl.addEventListener("ended", () => {
+ btnPlayPauseEl.textContent = "▶ Replay Scene (Space)";
+ const node = SCENE_GRAPH[state.currentNodeId];
+ if (node && node.nextNode) {
+ renderNode(node.nextNode);
+ }
+ });
+
+ function showDecisionPanel(decisionNode) {
+ sceneIdBadgeEl.textContent = decisionNode.id;
+ sceneTitleEl.textContent = decisionNode.kicker;
+ document.getElementById("decisionKicker").textContent = decisionNode.kicker;
+ document.getElementById("decisionPrompt").textContent = decisionNode.prompt;
+
+ const grid = document.getElementById("optionsGrid");
+ grid.innerHTML = "";
+
+ decisionNode.options.forEach((opt) => {
+ const btn = document.createElement("button");
+ btn.className = "option-btn";
+ btn.innerHTML = `
+ <span class="option-key">${opt.key}</span>
+ <span>${opt.label}</span>
+ `;
+ btn.onclick = () => selectOption(decisionNode, opt);
+ grid.appendChild(btn);
+ });
+
+ decisionPanelEl.classList.add("active");
+ }
+
+ function selectOption(decisionNode, option) {
+ state.history.push({
+ nodeId: decisionNode.id,
+ kicker: decisionNode.kicker,
+ prompt: decisionNode.prompt,
+ option: option,
+ snapshotFlags: { ...state.flags }
+ });
+
+ Object.assign(state.flags, option.flags);
+ btnUndoEl.disabled = state.history.length === 0;
+
+ renderNode(option.nextNode);
+ }
+
+ function undoLastDecision() {
+ if (state.history.length === 0) return;
+ const last = state.history.pop();
+ state.flags = { ...last.snapshotFlags };
+ btnUndoEl.disabled = state.history.length === 0;
+ renderNode(last.nodeId);
+ }
+
+ function togglePlayPause() {
+ const node = SCENE_GRAPH[state.currentNodeId];
+ if (!node || node.type !== "video") return;
+ if (videoEl.paused) {
+ videoEl.play().catch(() => {});
+ btnPlayPauseEl.textContent = "❚❚ Pause Scene (Space)";
+ } else {
+ videoEl.pause();
+ btnPlayPauseEl.textContent = "▶ Play Scene (Space)";
+ }
+ }
+
+ function replayScene() {
+ const node = SCENE_GRAPH[state.currentNodeId];
+ if (!node || node.type !== "video") return;
+ videoEl.currentTime = node.startTime || 0;
+ videoEl.play().catch(() => {});
+ btnPlayPauseEl.textContent = "❚❚ Pause Scene (Space)";
+ }
+
+ function advanceFromScene() {
+ const node = SCENE_GRAPH[state.currentNodeId];
+ if (node && node.type === "video" && node.nextNode) {
+ videoEl.pause();
+ renderNode(node.nextNode);
+ }
+ }
+
+ function toggleDecisionOverlay() {
+ const node = SCENE_GRAPH[state.currentNodeId];
+ if (node && node.type === "video" && node.nextNode) {
+ videoEl.pause();
+ btnPlayPauseEl.textContent = "▶ Play Scene (Space)";
+ renderNode(node.nextNode);
+ }
+ }
+
+ function setDepiction(level) {
+ state.depiction = level;
+ document.querySelectorAll(".seg-btn").forEach((btn) => {
+ btn.classList.toggle("active", btn.dataset.depiction === level);
+ });
+ const node = SCENE_GRAPH[state.currentNodeId];
+ if (node && node.type === "video") {
+ captionTextEl.textContent = node.caption[state.depiction];
+ document.getElementById("fallbackDesc").textContent = node.caption[state.depiction];
+ }
+ }
+
+ function toggleMute() {
+ state.muted = !state.muted;
+ videoEl.muted = state.muted;
+ btnMuteEl.textContent = state.muted ? "🔇 Sound Off" : "🔊 Sound On";
+ }
+
+ function toggleFullscreen() {
+ if (!document.fullscreenElement) {
+ document.documentElement.requestFullscreen().catch(() => {});
+ } else {
+ document.exitFullscreen().catch(() => {});
+ }
+ }
+
+ function restartScenario() {
+ state.flags = { ...INITIAL_FLAGS };
+ state.history = [];
+ btnUndoEl.disabled = true;
+ renderNode("S01_OPEN");
+ }
+
+ function openDebrief() {
+ videoEl.pause();
+ stageViewportEl.style.display = "none";
+ decisionPanelEl.classList.remove("active");
+ debriefPanelEl.classList.add("active");
+
+ const banner = document.getElementById("debriefOutcomeBanner");
+ const title = document.getElementById("debriefOutcomeTitle");
+ const summary = document.getElementById("debriefOutcomeSummary");
+
+ banner.className = "outcome-banner";
+
+ if (state.flags.unsafe_rescue_attempted) {
+ banner.classList.add("danger");
+ title.textContent = "Critical Outcome: Compounded Confined-Space Casualty";
+ summary.textContent = "An initial pre-entry or electrical shortcut led to an entrant becoming unresponsive, and an impulsive, unequipped rescue attempt created a second victim inside the hazardous atmosphere.";
+ } else if (state.flags.shortcut_taken) {
+ banner.classList.add("warn");
+ title.textContent = "Exposure Triggered: Pre-Entry / Electrical Shortcut Corrected During Emergency";
+ summary.textContent = "Bypassing stratified atmospheric testing or electrical/cable verification resulted in an in-vault emergency. Disciplined topside emergency activation prevented a second casualty.";
+ } else if (
+ state.flags.permit_and_host_verified &&
+ state.flags.stratified_air_tested &&
+ state.flags.electrical_condition_verified &&
+ state.flags.attendant_and_rescue_staged
+ ) {
+ title.textContent = "Compliant Execution: All OSHA & NFPA Controls Verified";
+ summary.textContent = "The crew coordinated with the controlling employer, verified stratified atmospheric readings, inspected aged vault cables (NFPA 70B), confirmed LOTO/absence-of-voltage (NFPA 70E), and staged non-entry retrieval.";
+ } else {
+ banner.classList.add("warn");
+ title.textContent = "Debrief Opened Mid-Scenario";
+ summary.textContent = "Review the decisions made so far below, or return to the stage to complete the remaining branches.";
+ }
+
+ const list = document.getElementById("debriefDecisionList");
+ list.innerHTML = "";
+
+ if (state.history.length === 0) {
+ list.innerHTML = `<div class="review-item" style="color:var(--text-muted);">No crew decisions have been recorded yet.</div>`;
+ return;
+ }
+
+ state.history.forEach((item, idx) => {
+ const div = document.createElement("div");
+ div.className = "review-item";
+ const tagClass = item.option.compliant
+ ? "tag-compliant"
+ : item.option.flags.unsafe_rescue_attempted
+ ? "tag-critical"
+ : "tag-exposure";
+ const tagText = item.option.compliant
+ ? "Compliant Control"
+ : item.option.flags.unsafe_rescue_attempted
+ ? "Critical Violation"
+ : "Uncontrolled Exposure";
+
+ div.innerHTML = `
+ <div class="review-item-header">
+ <strong>Step ${idx + 1}: ${item.kicker}</strong>
+ <span class="tag-pill ${tagClass}">${tagText}</span>
+ </div>
+ <div style="margin-bottom:6px;"><strong>Selected (${item.option.key}):</strong> ${item.option.label}</div>
+ <div style="color:#cbd5e1; font-size:0.92rem;">${item.option.rationale}</div>
+ <div class="standard-cite">${item.option.standard}</div>
+ `;
+ list.appendChild(div);
+ });
+ }
+
+ function closeDebrief() {
+ debriefPanelEl.classList.remove("active");
+ stageViewportEl.style.display = "flex";
+ const node = SCENE_GRAPH[state.currentNodeId];
+ if (node && node.type === "decision") {
+ decisionPanelEl.classList.add("active");
+ }
+ }
+
+ function updateSidebar() {
+ const flagLabels = [
+ { key: "permit_and_host_verified", label: "Host & Permit Verified", risk: false },
+ { key: "stratified_air_tested", label: "Stratified Air Tested", risk: false },
+ { key: "electrical_condition_verified", label: "70E / 70B Verified", risk: false },
+ { key: "attendant_and_rescue_staged", label: "Attendant & Retrieval", risk: false },
+ { key: "shortcut_taken", label: "Shortcut Exposure", risk: true },
+ { key: "unsafe_rescue_attempted", label: "Unsafe Entry Rescue", risk: true }
+ ];
+
+ const flagGrid = document.getElementById("flagGrid");
+ flagGrid.innerHTML = "";
+ flagLabels.forEach((f) => {
+ const val = state.flags[f.key];
+ const row = document.createElement("div");
+ row.className = "flag-row";
+ const badgeClass = val ? (f.risk ? "flag-risk" : "flag-true") : "flag-false";
+ row.innerHTML = `
+ <span>${f.label}</span>
+ <span class="flag-val ${badgeClass}">${val ? "YES" : "NO"}</span>
+ `;
+ flagGrid.appendChild(row);
+ });
+
+ const historyLog = document.getElementById("historyLog");
+ if (state.history.length === 0) {
+ historyLog.innerHTML = `<div class="history-entry" style="color:var(--text-muted);">No decisions recorded yet.</div>`;
+ } else {
+ historyLog.innerHTML = "";
+ state.history.forEach((h, i) => {
+ const entry = document.createElement("div");
+ entry.className = "history-entry";
+ entry.innerHTML = `<strong>${i + 1}. ${h.nodeId} &rarr; Choice ${h.option.key}</strong><br><span style="color:var(--text-muted);">${h.option.standard}</span>`;
+ historyLog.appendChild(entry);
+ });
+ }
+ }
+
+ document.addEventListener("keydown", (e) => {
+ if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+ const key = e.key.toLowerCase();
+
+ if (key === " ") {
+ e.preventDefault();
+ togglePlayPause();
+ } else if (key === "n") {
+ advanceFromScene();
+ } else if (key === "r") {
+ replayScene();
+ } else if (key === "p") {
+ toggleDecisionOverlay();
+ } else if (key === "z") {
+ undoLastDecision();
+ } else if (key === "d") {
+ if (debriefPanelEl.classList.contains("active")) closeDebrief();
+ else openDebrief();
+ } else if (key === "f") {
+ toggleFullscreen();
+ } else if (key === "m") {
+ toggleMute();
+ } else if (["a", "b", "c", "d", "1", "2", "3", "4"].includes(key)) {
+ const node = SCENE_GRAPH[state.currentNodeId];
+ if (node && node.type === "decision") {
+ const map = { "1": "A", "2": "B", "3": "C", "4": "D", a: "A", b: "B", c: "C", d: "D" };
+ const chosenKey = map[key];
+ const opt = node.options.find((o) => o.key === chosenKey);
+ if (opt) selectOption(node, opt);
+ }
+ }
+ });
+
+ renderNode("S01_OPEN");
+ </script>
+</body>
+</html>
+��o��k
+!1YENcexCt3oepYmBrMluPScEEAZqSp8hy "DEgwIuavs2AYQyIuK1AIaITFZRU5jZXhDdDNvZXBZbUJyTWx1UFNjRUVBWnFTcDhoeSAB�"4
+2".
+!1YENcexCt3oepYmBrMluPScEEAZqSp8hy	text/html0
